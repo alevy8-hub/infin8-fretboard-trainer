@@ -1,4 +1,45 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iNFiN8 Fretboard Trainer V1.2</title><style>
+<!DOCTYPE html><html lang="en"><head>
+<style>html.trial-wait body{visibility:hidden}</style>
+<script>
+(function(){
+ const HASH='1900245edd2ff9fd06c5251bc241d5015ce18f22692941c9154a28d5b0a54a5a',KS='infin8-fretboard-trial-start',KA='infin8-fretboard-access',DAY=864e5,WEEK=7*DAY;
+ const html=document.documentElement;
+ html.classList.add('trial-wait');
+ const params=new URLSearchParams(location.search);
+ function hexSha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(buf){return Array.from(new Uint8Array(buf)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
+ function banner(mode){
+  const el=document.getElementById('trialBanner');
+  if(!el)return;
+  if(mode!=='active'){el.textContent='';return}
+  const start=+localStorage.getItem(KS),d=Math.max(0,Math.ceil((start+WEEK-Date.now())/DAY));
+  el.textContent=d===1?'Free trial: 1 day left':'Free trial: '+d+' days left';
+ }
+ function setMode(mode){
+  html.classList.remove('trial-expired','trial-active');
+  if(mode==='expired')html.classList.add('trial-expired');
+  if(mode==='active')html.classList.add('trial-active');
+  html.classList.remove('trial-wait');
+  if(document.getElementById('trialBanner'))banner(mode);
+  else document.addEventListener('DOMContentLoaded',function(){banner(mode)});
+ }
+ function startTrial(){
+  if(!localStorage.getItem(KS))localStorage.setItem(KS,String(Date.now()));
+  const start=+localStorage.getItem(KS);
+  if(Date.now()>=start+WEEK)setMode('expired');else setMode('active');
+ }
+ function cleanQuery(){try{history.replaceState({},'',location.pathname+location.hash)}catch(e){}}
+ async function run(){
+  const access=params.get('access');
+  if(access){
+   try{if(await hexSha(access)===HASH){localStorage.setItem(KA,HASH);cleanQuery();setMode('open');return}}catch(e){}
+  }
+  if(localStorage.getItem(KA)===HASH){setMode('open');return}
+  startTrial();
+ }
+ run();
+})();
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iNFiN8 Fretboard Trainer V1.2</title><style>
 :root{color-scheme:dark;--bg:#0b0e13;--panel:#171c24;--gold:#f2c66d;--muted:#a7b0c0;--green:#54d7a0;--d1:#f2c66d;--d2:#ff9a6b;--d3:#54d7a0;--d4:#6ec6ff;--d5:#b892ff;--d6:#ff7eb6;--d7:#7fe8e0}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#24202a,var(--bg) 65%);color:#f7f5f0;font:16px system-ui,-apple-system,sans-serif}
 main{max-width:1050px;margin:auto;padding:22px 14px 55px}h1{font-size:clamp(25px,5vw,38px);margin:0}h2{font-size:20px;margin:0}
@@ -124,7 +165,28 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-
 .fretboard.h .string-label{background:#22262b}
 .fretboard.h .corner{background:#1b1f25}
 .fretboard.v .string-label,.fretboard.v .corner{position:sticky;top:0;z-index:4}
-</style></head><body><main>
+
+/* 7-day free trial */
+html.trial-wait body{visibility:hidden}
+html.trial-expired,html.trial-expired body{background:#050505}
+html.trial-expired main{display:none}
+.trial-banner{display:none;box-sizing:border-box;width:100%;padding:8px 16px;background:#050505;color:#e8e4dc;font-size:13px;font-weight:600;letter-spacing:.02em;text-align:center;border-bottom:1px solid #2a2420}
+html.trial-active .trial-banner{display:block}
+#trialGate{display:none;box-sizing:border-box;min-height:100vh;margin:0;padding:32px 20px;background:#050505;color:#f5f5f5;text-align:center;flex-direction:column;align-items:center;justify-content:center;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html.trial-expired #trialGate{display:flex}
+#trialGate img{display:block;width:85%;max-width:320px;height:auto;margin:0 auto 22px;border:0}
+#trialGate h1{margin:0 0 14px;color:#f5f5f5;font-size:1.85rem;font-weight:800;letter-spacing:.04em;line-height:1.2}
+#trialGate p{margin:0 0 28px;color:#e8e4dc;font-size:1.05rem;font-weight:400;line-height:1.5;max-width:26rem}
+#trialGate a.trial-sub{display:block;box-sizing:border-box;width:100%;max-width:400px;padding:16px 24px;background:linear-gradient(135deg,#efd594,#c6a363);color:#070707;font-size:1.15rem;font-weight:800;letter-spacing:.04em;line-height:1.2;text-decoration:none;text-align:center;border-radius:999px}
+</style></head><body>
+<div id="trialGate" role="dialog" aria-labelledby="trialGateTitle">
+<img src="https://puzzle.djalevy8.com/assets/a8-master-logo.png" alt="" width="320" height="225" />
+<h1 id="trialGateTitle">Your free week is up</h1>
+<p>Keep learning with DJ ALEVY8 subscriptions on X, $5 a month.</p>
+<a class="trial-sub" href="https://x.com/DJAlevy8/creator-subscriptions/subscribe" target="_blank" rel="noopener noreferrer">Subscribe on X</a>
+</div>
+<div id="trialBanner" class="trial-banner" role="status"></div>
+<main>
 <div class="eyebrow">iNFiN8 • MISSION 009</div><h1>🎸 Fretboard Trainer <span style="color:var(--gold)">V1.2</span></h1><p class="sub">Hear it. Name it. Unlock it. Feel it.</p>
 <section class="panel"><div class="controls"><div class="control"><label for="root">Key / Root</label><select id="root"></select></div><div class="control"><label for="scale">Scale / Mode</label><select id="scale"></select></div><div class="control"><label for="display">Answer display</label><select id="display"><option value="both">Note + scale degree</option><option value="note">Note names only</option><option value="degree">Scale degrees only</option></select></div></div>
 <div class="chips" id="chips"></div><p class="spellnote" id="spellNote"></p>

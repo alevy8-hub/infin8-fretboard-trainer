@@ -89,6 +89,41 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-
 .qpop .qch button.correct{background:#185c45;border-color:var(--green)}.qpop .qch button.wrong{background:#653139;border-color:#f18c93}
 .qpop .qfb{font-size:14px;margin-top:8px;color:#e3e7ee}.qpop .qfb:empty{display:none}.qpop .qx{position:absolute;right:6px;top:6px;padding:4px 10px;min-height:36px;background:transparent;border-color:transparent;font-size:20px}.note.box{box-shadow:0 0 0 2px #0009}
 .choices.many{grid-template-columns:repeat(4,1fr)}@media(max-width:540px){.choices.many{grid-template-columns:repeat(3,1fr)}.choices.many button{font-size:16px;padding:8px 4px}}
+
+/* preview-chords */
+.fret.chord-on{background:#7c623b88}
+.note.chordsel{background:var(--gold)!important;color:#211707!important;border:2px solid #0008;font-weight:800;opacity:1!important}
+#chordPanel{margin:10px 0 0;display:none}
+#chordPanel.on{display:block}
+#chordName{color:var(--gold);font-weight:800;font-size:1.25rem;line-height:1.2;min-height:1.2em}
+#chordNotes{color:#e3e7ee;font-weight:700;margin:4px 0 0;line-height:1.4}
+#chordHelp{color:var(--muted);font-size:13px;margin:6px 0 0;line-height:1.4}
+
+/* preview-lessons */
+#lessons .les-nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+#lessons .les-nav button{padding:8px 10px;min-height:44px;font-size:14px}
+#lessons .les-nav button.done{border-color:var(--gold)}
+#lessons .les-nav button.lock{opacity:.45}
+#lessons #lesBody{margin-top:10px}
+#lessons #lesTitle{font-size:18px;margin:0 0 6px}
+#lessons #lesCopy{color:#e3e7ee;margin:0 0 8px;line-height:1.45}
+#lessons #lesResult{margin:0 0 10px;min-height:1.3em;font-weight:700;line-height:1.4}
+#lessons #lesResult.ok{color:var(--green)}
+#lessons #lesResult.bad{color:#f18c93}
+#lesDock{display:none;margin:12px 0 0}
+#lesDock.on{display:block}
+#lesDock #lesResult{margin:0 0 10px;min-height:1.3em;font-weight:700;line-height:1.4}
+#lesDock #lesResult.ok{color:var(--green)}
+#lesDock #lesResult.bad{color:#f18c93}
+.note.lesson-dot{background:var(--gold)!important;color:#211707!important;border:2px solid #0008;font-weight:800;opacity:1!important;font-size:14px}
+.fret.lesson-on{background:#7c623b88}
+.string-label .xo{display:block;font-size:12px;font-weight:800;line-height:1;margin-top:1px}
+.string-label .xo.mut{color:#f18c93}
+.string-label .xo.op{color:var(--gold)}
+.fretboard.h .string-label,.fretboard.h .corner{position:sticky;left:0;z-index:4}
+.fretboard.h .string-label{background:#22262b}
+.fretboard.h .corner{background:#1b1f25}
+.fretboard.v .string-label,.fretboard.v .corner{position:sticky;top:0;z-index:4}
 </style></head><body><main>
 <div class="eyebrow">iNFiN8 • MISSION 009</div><h1>🎸 Fretboard Trainer <span style="color:var(--gold)">V1.2</span></h1><p class="sub">Hear it. Name it. Unlock it. Feel it.</p>
 <section class="panel"><div class="controls"><div class="control"><label for="root">Key / Root</label><select id="root"></select></div><div class="control"><label for="scale">Scale / Mode</label><select id="scale"></select></div><div class="control"><label for="display">Answer display</label><select id="display"><option value="both">Note + scale degree</option><option value="note">Note names only</option><option value="degree">Scale degrees only</option></select></div></div>
@@ -97,11 +132,21 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-
 <section class="panel"><h2>Practice</h2>
 <div class="tabs" role="tablist"><button data-mode="see" class="primary">👁 See<br><small>name the ?</small></button><button data-mode="hear">👂 Hear<br><small>ear-first</small></button><button data-mode="play">🎸 FEEL<br><small>on your guitar</small></button></div>
 <div class="btnrow two"><button id="next" class="primary">▶ Step up the scale</button><button id="random">🎲 Random note</button></div></section>
+
+<section class="panel" id="lessons">
+<h2>Chord Lessons</h2>
+<p class="hint" id="lesIntro">Preview on this page only. Five open shapes, one at a time. The last lesson is how they connect.</p>
+<div class="les-nav" id="lesNav" role="tablist" aria-label="Chord lessons"></div>
+<div id="lesBody" hidden>
+<h3 id="lesTitle"></h3>
+<p id="lesCopy"></p>
+</div>
+</section>
 <section class="panel"><div class="row"><h2>Interactive Fretboard</h2><span class="stats" id="stats">0 unlocked</span></div>
 <div class="row" style="margin:10px 0"><strong>View</strong><div class="directions"><button data-dir="S" class="primary">Std</button><button data-dir="R">R →</button><button data-dir="L">← L</button><button data-dir="U">↑ U</button><button data-dir="D">↓ D</button></div></div>
-<div id="boxRow" style="display:none"><div class="boxrow"><strong>Boxes</strong><div class="boxbtns" role="group" aria-label="Pentatonic box shapes"><button data-box="all">All</button><button data-box="1">1</button><button data-box="2">2</button><button data-box="3">3</button><button data-box="4">4</button><button data-box="5">5</button><button data-box="off" class="primary">Off</button></div></div><p class="boxhint" id="boxHint"></p><div class="quizbar" id="quizBar"></div></div>
+<div class="row" style="margin:10px 0" id="chordToggleRow"><strong>Chord</strong><div class="directions"><button type="button" id="chordToggle" aria-pressed="false">Chord</button></div></div><div id="boxRow" style="display:none"><div class="boxrow"><strong>Boxes</strong><div class="boxbtns" role="group" aria-label="Pentatonic box shapes"><button data-box="all">All</button><button data-box="1">1</button><button data-box="2">2</button><button data-box="3">3</button><button data-box="4">4</button><button data-box="5">5</button><button data-box="off" class="primary">Off</button></div></div><p class="boxhint" id="boxHint"></p><div class="quizbar" id="quizBar"></div></div>
 <div class="fret-scroll" id="scroller"><div id="board" class="fretboard" role="group" aria-label="Interactive guitar fretboard"></div></div>
-<p class="hint" id="boardHint" style="margin:6px 0 0">Tap any fret to hear it. Swipe sideways for higher frets.</p></section>
+<p class="hint" id="boardHint" style="margin:6px 0 0">Tap any fret to hear it. Swipe sideways for higher frets.</p><div id="chordPanel"><div id="chordName" aria-live="polite"></div><div id="chordNotes"></div><p class="hint" id="chordHelp">Preview on this page only. Tap frets to choose notes — one note per string. Tap a selected fret to deselect it, or another fret on the same string to move it.</p><div class="btnrow two"><button type="button" id="strum" class="primary">Strum chord</button><button type="button" id="chordClear">Clear</button></div></div><div id="lesDock"><p id="lesResult" aria-live="polite"></p><div class="btnrow" id="lesActions"></div><div class="btnrow two"><button type="button" id="lesBack">Back</button><button type="button" id="lesNext" class="primary">Next</button></div></div></section>
 <section class="panel" id="practice"><div id="question" class="question">Press ▶ Step up the scale or 🎲 Random note to get a question.</div>
 <div id="micPanel"><label class="checkbox"><input id="exact" type="checkbox"> Exact string &amp; fret (otherwise any octave counts)</label>
 <div class="target" id="target">—</div>
@@ -271,13 +316,15 @@ const INLAY={3:1,5:1,7:1,9:1,12:2,15:1,17:1,19:1,21:1,24:2};
 function draw(){const b=$('board');b.innerHTML='';const AB=activeBoxes();boxKeys=new Set();AB.forEach(bx=>bx.notes.forEach(x=>{if(x.on)boxKeys.add(key(x.s,x.f))}));const vert=orientation==='U'||orientation==='D';b.className='fretboard '+(vert?'v':'h')+(orientation==='S'?' dir-R dir-S':' dir-'+orientation);
  const fwd=orientation==='S'||orientation==='R'||orientation==='U',fretPos=f=>fwd?f+2:NF+1-f; // grid line index (1-based) along the neck
  const put=(el,r,c)=>{el.style.gridRow=r;el.style.gridColumn=c;b.append(el)};
- const lab=s=>{const d=document.createElement('div');d.className='string-label';d.textContent=strings[s];return d};
+ const lab=s=>{const d=document.createElement('div');d.className='string-label';d.textContent=strings[s];
+ if(lesShowingShape()){const v=lesVoicing(),want=v.frets[s];if(want==null||want===0){const m=document.createElement('span');m.className='xo '+(want==null?'mut':'op');m.textContent=want==null?'X':'O';d.append(m)}}
+ return d};
  const num=f=>{const d=document.createElement('div');d.className='num';d.innerHTML=`<span>${f}</span>`+(INLAY[f]?`<span class="pd">${'<i></i>'.repeat(INLAY[f])}</span>`:'');return d};
  const lead=fwd?1:NF+2;
  const row=s=>orientation==='S'?6-s:s+1; // Standard: high e on top, low E on bottom // label slot
  if(!vert){for(let s=0;s<6;s++){put(lab(s),row(s),lead);for(let f=0;f<=NF;f++)put(makeFret(s,f),row(s),fretPos(f))}put(Object.assign(document.createElement('div'),{className:'corner'}),7,lead);for(let f=0;f<=NF;f++)put(num(f),7,fretPos(f))}
  else{for(let s=0;s<6;s++)put(lab(s),lead,s+2);put(Object.assign(document.createElement('div'),{className:'corner'}),lead,1);for(let f=0;f<=NF;f++){put(num(f),fretPos(f),1);for(let s=0;s<6;s++)put(makeFret(s,f),fretPos(f),s+2)}}
- document.querySelectorAll('[data-dir]').forEach(x=>x.classList.toggle('primary',x.dataset.dir===orientation));$('boardHint').textContent=vert?`Tap any fret to hear it. Scroll ${orientation==='U'?'down':'up'} for higher frets.`:'Tap any fret to hear it. Swipe sideways for higher frets.';
+ document.querySelectorAll('[data-dir]').forEach(x=>x.classList.toggle('primary',x.dataset.dir===orientation));$('boardHint').textContent=lesShowingShape()?(vert?`Gold dots are the shape. X is muted, O is open. Scroll ${orientation==='U'?'down':'up'} for higher frets.`:'Gold dots are the shape. X is muted, O is open. Swipe sideways for higher frets.'):(chordMode?(vert?`Tap frets to build a chord (one note per string). Scroll ${orientation==='U'?'down':'up'} for higher frets.`:'Tap frets to build a chord (one note per string). Swipe sideways for higher frets.'):(vert?`Tap any fret to hear it. Scroll ${orientation==='U'?'down':'up'} for higher frets.`:'Tap any fret to hear it. Swipe sideways for higher frets.'));
  statsText();updateBoxUI(AB);drawBoxOverlay(AB)}
 function makeFret(s,f){const m=tuning[s]+f,k=key(s,f),n=info(m),isSel=selected&&selected.s===s&&selected.f===f,btn=document.createElement('button');
  btn.className='fret'+(f===0?' open':'')+(INLAY[f]?' inlay':'')+(isSel&&(mode!=='hear'||answered)?' selected':'');btn.dataset.s=s;btn.dataset.f=f;
@@ -296,7 +343,9 @@ function makeFret(s,f){const m=tuning[s]+f,k=key(s,f),n=info(m),isSel=selected&&
  else if(unlocked.has(k))showLab('locked');
  else if(n)dot.textContent='•';else dot.className='note empty';
  if(boxKeys.size&&!boxKeys.has(k)&&!/target|same/.test(dot.className))dot.classList.add('dim');
- btn.append(dot);btn.onclick=()=>{if(qOpen)quizAsk(s,f);else tapPlay(m)};return btn}
+ if(lesShowingShape()){const v=lesVoicing(),want=v.frets[s],fin=v.fingers[s];if(want===f){btn.classList.add('lesson-on');dot.className='note lab lesson-dot';dot.style.background='';dot.textContent=(f>0&&fin!=null)?String(fin):(f===0?'O':nameOf(m));btn.setAttribute('aria-label',`${stringNames[s]} string, fret ${f}${fin!=null?', finger '+fin:''}`)}}
+ else if(chordMode&&chordSel[s]===f){btn.classList.add('chord-on');dot.className='note lab chordsel';dot.style.background='';dot.textContent=nameOf(m);btn.setAttribute('aria-label',`${stringNames[s]} string, fret ${f}, selected ${nameOf(m)}`)}
+ btn.append(dot);btn.onclick=()=>{if(lesShowingShape()){ac();tapPlay(tuning[s]+f)}else if(chordMode)toggleChordFret(s,f);else if(qOpen)quizAsk(s,f);else tapPlay(m)};return btn}
 function scrollToFret(s,f,smooth=true){requestAnimationFrame(()=>{const el=document.querySelector(`#board .fret[data-s="${s}"][data-f="${f}"]`);if(!el)return;const sc=$('scroller');
  const left=el.offsetLeft-(sc.clientWidth-el.offsetWidth)/2;sc.style.scrollBehavior=smooth?'smooth':'auto';sc.scrollLeft=Math.max(0,left);
  const beh=smooth?'smooth':'auto';if(orientation==='S'||orientation==='R'||orientation==='L'){const bt=$('board').getBoundingClientRect().top;if(bt<0||bt>innerHeight*0.3)window.scrollBy({top:bt-10,behavior:beh})}else{const r=el.getBoundingClientRect();if(r.top<8||r.bottom>innerHeight-8)window.scrollBy({top:r.top-innerHeight*0.35,behavior:beh})}})}
@@ -391,5 +440,219 @@ let popRaf=0;$('scroller').addEventListener('scroll',()=>{cancelAnimationFrame(p
 $('drone').onchange=()=>{if($('drone').checked)startDrone();else stopDrone()};
 $('mic').onclick=()=>{if(micOn)stopMic();else startMic()};
 $('exact').onchange=()=>{if(question)choose(question.s,question.f)};
+
+/* ---------- preview: Chord on the Interactive Fretboard ---------- */
+let chordMode=false,chordSel=[null,null,null,null,null,null];
+function spellChordRoot(rootPc,third){
+ const cands=ROOTS[rootPc].c;
+ if(third==null){const[li,a]=cands[0];return LET[li]+ACC[a]}
+ for(const[li,a]of cands){const L3=(li+2)%7,p3=pc(rootPc+third);let acc=p3-NAT[L3];if(acc>6)acc-=12;if(acc<-6)acc+=12;if(Math.abs(acc)<=1)return LET[li]+ACC[a]}
+ const[li,a]=cands[0];return LET[li]+ACC[a]}
+function selectedChordNotes(){const out=[];for(let s=0;s<6;s++)if(chordSel[s]!=null)out.push({s,f:chordSel[s],m:tuning[s]+chordSel[s]});return out}
+function detectChord(sel){
+ if(!sel||sel.length<2)return null;
+ const pcs=[...new Set(sel.map(x=>pc(x.m)))];if(pcs.length<2)return null;
+ const qualities=[
+  {need:[0,4,10],allow:[0,4,7,10],label:'7',third:4},
+  {need:[0,3,10],allow:[0,3,7,10],label:'m7',third:3},
+  {need:[0,4,11],allow:[0,4,7,11],label:'maj7',third:4},
+  {need:[0,4,7],allow:[0,4,7],label:' major',third:4},
+  {need:[0,3,7],allow:[0,3,7],label:' minor',third:3},
+  {need:[0,7],allow:[0,7],label:'5',third:null}
+ ];
+ const matches=[];
+ for(const r of pcs){const set=new Set(pcs.map(p=>pc(p-r)));for(const q of qualities){if(q.need.every(i=>set.has(i))&&[...set].every(i=>q.allow.includes(i))){matches.push({r,q});break}}}
+ if(!matches.length)return null;
+ const bass=pc(sel[0].m),pref=matches.find(m=>m.r===bass)||(matches.length===1?matches[0]:null);
+ if(!pref)return null;
+ return spellChordRoot(pref.r,pref.q.third)+pref.q.label}
+function updateChordStatus(){
+ const sel=selectedChordNotes(),nameEl=$('chordName'),notesEl=$('chordNotes'),help=$('chordHelp');
+ if(!chordMode)return;
+ if(!sel.length){nameEl.textContent='';notesEl.textContent='';help.textContent='Preview on this page only. Tap frets to choose notes — one note per string. Tap a selected fret to deselect it, or another fret on the same string to move it.';return}
+ const names=sel.map(x=>nameOf(x.m)).join(' · ');
+ const chord=detectChord(sel);
+ nameEl.textContent=chord||'';
+ notesEl.textContent=names;
+ help.textContent=chord?'':'Notes only — this selection is not a simple major, minor, power, or 7th chord I can name for sure.'}
+function setChordMode(on){
+ chordMode=!!on;
+ const btn=$('chordToggle');btn.classList.toggle('primary',chordMode);btn.setAttribute('aria-pressed',chordMode?'true':'false');
+ $('chordPanel').classList.toggle('on',chordMode);
+ if(chordMode)ac();
+ const sl=$('scroller').scrollLeft;draw();$('scroller').scrollLeft=sl;
+ updateChordStatus()}
+function toggleChordFret(s,f){
+ ac();
+ if(chordSel[s]===f)chordSel[s]=null;
+ else{chordSel[s]=f;if($('autoplay').checked)play(tuning[s]+f)}
+ const sl=$('scroller').scrollLeft;draw();$('scroller').scrollLeft=sl;
+ updateChordStatus()}
+function strumChord(){
+ const c=ac();
+ const sel=selectedChordNotes();
+ if(!sel.length){updateChordStatus();return}
+ const vol=Math.min(1,0.85/Math.sqrt(sel.length));
+ sel.forEach((x,i)=>play(x.m,i*0.03,vol))}
+function clearChord(){
+ chordSel=[null,null,null,null,null,null];
+ const sl=$('scroller').scrollLeft;draw();$('scroller').scrollLeft=sl;
+ updateChordStatus()}
+$('chordToggle').onclick=()=>setChordMode(!chordMode);
+$('strum').onclick=()=>strumChord();
+$('chordClear').onclick=()=>clearChord();
+
+/* ---------- preview: Chord Lessons ---------- */
+const LES_KEY='infin8-chord-lessons-v1';
+const LESSONS=[
+ {id:1,title:'Open C',shape:'C',frets:[null,3,2,0,1,0],fingers:[null,3,2,null,1,null],see:'This is the open C shape. Hear it, then try it yourself.',try:'Your turn. Tap the frets for open C, then Check.'},
+ {id:2,title:'Open A',shape:'A',frets:[null,0,2,2,2,0],fingers:[null,null,1,2,3,null],see:'This is the open A shape. Hear it, then try it yourself.',try:'Your turn. Tap the frets for open A, then Check.'},
+ {id:3,title:'Open G',shape:'G',frets:[3,2,0,0,0,3],fingers:[2,1,null,null,null,3],see:'This is the open G shape. Hear it, then try it yourself.',try:'Your turn. Tap the frets for open G, then Check.'},
+ {id:4,title:'Open E',shape:'E',frets:[0,2,2,1,0,0],fingers:[null,2,3,1,null,null],see:'This is the open E shape. Hear it, then try it yourself.',try:'Your turn. Tap the frets for open E, then Check.'},
+ {id:5,title:'Open D',shape:'D',frets:[null,null,0,2,3,2],fingers:[null,null,null,1,3,2],see:'This is the open D shape. Hear it, then try it yourself.',try:'Your turn. Tap the frets for open D, then Check.'}
+];
+const LES6=[
+ {shape:'C',label:'C shape · open',frets:[null,3,2,0,1,0],fingers:[null,3,2,null,1,null]},
+ {shape:'A',label:'A shape · 3rd fret',frets:[null,3,5,5,5,3],fingers:[null,1,3,4,2,1]},
+ {shape:'G',label:'G shape · 5th fret',frets:[8,7,5,5,5,8],fingers:[3,2,1,1,1,4]},
+ {shape:'E',label:'E shape · 8th fret',frets:[8,10,10,9,8,8],fingers:[1,3,4,2,1,1]},
+ {shape:'D',label:'D shape · 10th fret',frets:[null,null,10,12,13,12],fingers:[null,null,1,3,4,2]}
+];
+let lesId=null,lesPhase='see',lesStep=0,lesDone=new Set(),lesPassed=false;
+function lesAllFive(){return[1,2,3,4,5].every(id=>lesDone.has(id))}
+function lesVoicing(){
+ if(lesId===6)return LES6[lesStep]||null;
+ const L=LESSONS.find(x=>x.id===lesId);
+ return L||null}
+function lesShowingShape(){return lesId && (lesId===6 || lesPhase==='see')}
+function saveLes(){try{localStorage.setItem(LES_KEY,JSON.stringify({done:[...lesDone],id:lesId,phase:lesPhase,step:lesStep}))}catch(e){}}
+function loadLes(){try{const o=JSON.parse(localStorage.getItem(LES_KEY)||'null');if(!o)return;if(Array.isArray(o.done))lesDone=new Set(o.done.map(Number));}catch(e){}}
+function strumVoicing(frets){
+ ac();
+ const sel=[];for(let s=0;s<6;s++)if(frets[s]!=null)sel.push({s,f:frets[s],m:tuning[s]+frets[s]});
+ if(!sel.length)return;
+ const vol=Math.min(1,0.85/Math.sqrt(sel.length));
+ sel.forEach((x,i)=>play(x.m,i*0.03,vol))}
+function lesOffNames(offs){
+ const n=offs.map(s=>stringNames[s]);
+ if(!n.length)return'';
+ if(n.length===1)return n[0]+' string';
+ if(n.length===2)return n[0]+' and '+n[1]+' strings';
+ return n.slice(0,-1).join(', ')+', and '+n[n.length-1]+' strings'}
+function lesCheckAnswer(){
+ ac();
+ const v=lesVoicing();if(!v||lesPhase!=='try')return false;
+ const offs=[];
+ for(let s=0;s<6;s++){
+  const want=v.frets[s],got=chordSel[s];
+  if(want==null&&got==null)continue;
+  if(want==null||got!==want)offs.push(s);
+ }
+ const res=$('lesResult');
+ if(!offs.length){
+  lesPassed=true;lesDone.add(lesId);saveLes();
+  res.className='ok';res.textContent="That's it. "+v.title+".";
+  renderLesNav();renderLesActions();
+  return true;
+ }
+ lesPassed=false;
+ res.className='bad';
+ const any=chordSel.some(x=>x!=null);
+ res.textContent=any?('Not yet. Check the '+lesOffNames(offs)+'.'):'Not yet. Tap the frets, then Check.';
+ return false}
+function lesScrollToShape(v){
+ if(!v)return;
+ const frets=v.frets.filter(f=>f!=null);
+ const lo=frets.length?Math.min(...frets):0;
+ requestAnimationFrame(()=>{
+  if(lo<=1){scrollToNut();return}
+  const el=document.querySelector('#board .fret[data-f="'+lo+'"]');
+  if(!el)return;
+  const sc=$('scroller');
+  sc.style.scrollBehavior='auto';
+  sc.scrollLeft=Math.max(0,el.offsetLeft-52);
+ });}
+function renderLesNav(){
+ const nav=$('lesNav');nav.innerHTML='';
+ LESSONS.forEach(L=>{
+  const b=document.createElement('button');b.type='button';
+  b.textContent=L.id+' '+L.shape;
+  b.setAttribute('aria-pressed',lesId===L.id?'true':'false');
+  if(lesId===L.id)b.classList.add('primary');
+  if(lesDone.has(L.id))b.classList.add('done');
+  b.onclick=()=>{ac();openLesson(L.id)};
+  nav.append(b);
+ });
+ const b6=document.createElement('button');b6.type='button';
+ const unlocked=lesAllFive();
+ b6.textContent=unlocked?'6 Connect':'6 Locked';
+ b6.className=(lesId===6?'primary':'')+(unlocked?'':' lock');
+ b6.disabled=!unlocked;
+ b6.setAttribute('aria-pressed',lesId===6?'true':'false');
+ if(lesDone.has(6))b6.classList.add('done');
+ b6.onclick=()=>{if(unlocked){ac();openLesson(6)}};
+ nav.append(b6)}
+function renderLesActions(){
+ const row=$('lesActions');row.innerHTML='';
+ const add=(id,label,cls,fn)=>{const b=document.createElement('button');b.type='button';b.id=id;b.textContent=label;if(cls)b.className=cls;b.onclick=fn;row.append(b);return b};
+ if(lesId===6 || lesPhase==='see') add('lesHear','Hear it','primary',()=>{const v=lesVoicing();if(v)strumVoicing(v.frets)});
+ if(lesId!==6 && lesPhase==='see') add('lesTry','Your turn','',()=>{ac();lesPhase='try';lesPassed=false;setChordMode(true);clearChord();renderLesson()});
+ if(lesId!==6 && lesPhase==='try'){
+  add('lesStrum','Strum your chord','',()=>strumChord());
+  add('lesCheck','Check','primary',()=>lesCheckAnswer());
+ }}
+function renderLesson(){
+ renderLesNav();
+ const body=$('lesBody');
+ const dock=$('lesDock');
+ if(!lesId){body.hidden=true;if(dock)dock.classList.remove('on');return}
+ body.hidden=false;if(dock)dock.classList.add('on');
+ const res=$('lesResult');if(!lesPassed){res.className='';res.textContent=''}
+ if(lesId===6){
+  const st=LES6[lesStep];
+  $('lesTitle').textContent='How they connect';
+  const intro=lesStep===0?'You already know five shapes. They all play C major — just in different places. That is the CAGED idea.':'C major, up the neck.';
+  $('lesCopy').textContent=intro+' '+st.label+'.';
+  if(lesStep===LES6.length-1) $('lesCopy').textContent='C major, up the neck. '+st.label+'. Same chord. Five places. That is CAGED.';
+  if(lesStep===LES6.length-1){lesDone.add(6);saveLes()}
+  $('lesBack').disabled=false;
+  $('lesNext').disabled=lesStep>=LES6.length-1;
+ }else{
+  const L=LESSONS.find(x=>x.id===lesId);
+  $('lesTitle').textContent='Lesson '+L.id+' · '+L.title;
+  $('lesCopy').textContent=lesPhase==='try'?L.try:L.see;
+  $('lesBack').disabled=false;
+  $('lesNext').textContent='Next';
+ }
+ renderLesActions();
+ saveLes();
+ const sl=$('scroller').scrollLeft;
+ draw();
+ if(lesShowingShape())lesScrollToShape(lesVoicing());
+ else $('scroller').scrollLeft=sl}
+function openLesson(id){
+ lesId=id;lesPassed=false;
+ if(id===6){lesPhase='connect';lesStep=0;if(chordMode)setChordMode(false);orientation='S';}
+ else{lesPhase='see';if(chordMode)setChordMode(false);orientation='S';}
+ renderLesson()}
+function closeLesson(){
+ lesId=null;lesPhase='see';lesStep=0;lesPassed=false;
+ if(chordMode)setChordMode(false);
+ $('lesBody').hidden=true;const dock=$('lesDock');if(dock)dock.classList.remove('on');renderLesNav();saveLes();draw();scrollToNut()}
+$('lesBack').onclick=()=>{
+ ac();
+ if(lesId===6){if(lesStep>0){lesStep--;lesPassed=false;renderLesson()}else closeLesson();return}
+ if(lesPhase==='try'){lesPhase='see';lesPassed=false;if(chordMode)setChordMode(false);renderLesson();return}
+ if(lesId>1)openLesson(lesId-1);else closeLesson()};
+$('lesNext').onclick=()=>{
+ ac();
+ if(lesId===6){if(lesStep<LES6.length-1){lesStep++;renderLesson()}return}
+ if(lesPhase==='see'){lesPhase='try';lesPassed=false;setChordMode(true);clearChord();renderLesson();return}
+ if(lesId<5)openLesson(lesId+1);
+ else if(lesAllFive())openLesson(6)};
+loadLes();
+renderLesNav();
 updateScale();draw();
+if(lesId)renderLesson();
+
 </script></body></html>

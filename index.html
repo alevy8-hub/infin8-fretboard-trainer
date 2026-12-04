@@ -307,6 +307,7 @@ html.ui-chords.les-on #lesBack{order:1}html.ui-chords.les-on #lesActions button{
 #viewRow #leftyRow{margin:0}
 #advView{margin-top:6px}#advView summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:44px;display:flex;align-items:center}
 html.tier-basic #advView{display:none!important}
+html:not(.tier-sub) #advView{display:none!important}
 html.tiny.ex-on #boxHint{display:none}
 /* touch targets: every control at least 44px tall */
 html.ui-scales.tiny #qhead .tabs button,html.ui-scales.tiny .uitabs button{min-height:44px}
@@ -316,6 +317,59 @@ html.ui-scales.short .mode-play #micPanel .checkbox{min-height:44px}
 html.ui-chords.les-on{--rh:44px}
 html.ui-scales.tiny h1{font-size:20px}html.ui-scales.tiny main{padding-top:6px}html.ui-scales.tiny .uitabs{margin-bottom:0}html.ui-scales.tiny #boardPanel{margin-top:6px}
 .qpop .qx{min-height:44px;min-width:44px}
+
+/* ---------- menu navigation: every choice is its own screen ---------- */
+.navbar{display:none;align-items:center;gap:10px;min-height:44px;margin:0 0 8px}
+html.nav-on:not(.r-menu) .navbar{display:flex}
+#navTitle{font-weight:800;color:var(--gold);font-size:15px;line-height:1.2}
+.hub{display:none}
+html.nav-on.r-menu .hub{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.hub .hubgrp{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--gold);text-transform:uppercase;margin:2px 2px -3px}
+.hub .hubgrp span{text-transform:none;letter-spacing:0;color:var(--muted);font-weight:700}
+.hub button{display:block;width:100%;text-align:left;min-height:62px;padding:9px 16px;font-size:19px;font-weight:800;line-height:1.2;border-radius:16px}
+.hub button small{display:block;font-size:12.5px;font-weight:600;opacity:.85;margin-top:2px}
+.hub button.hubmain{background:linear-gradient(135deg,#efd594,#c6a363);color:#070707;border-color:#c6a363}
+.hub .hubrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
+.hub .hubrow button{font-size:16px;padding:9px 12px}
+html.tiny .hub{gap:7px!important;margin-top:8px!important}html.tiny .hub button{min-height:54px;padding:7px 14px;font-size:17px}html.tiny .hub button small{font-size:11.5px}
+html.nav-on .uitabs,html.nav-on #exbar,html.nav-on #qhead .tabs,html.nav-on #lesExit{display:none!important}
+html.nav-on:not(.r-menu) main>.eyebrow,html.nav-on:not(.r-menu) main>h1,html.nav-on:not(.r-menu) main>.sub,html.nav-on:not(.r-menu):not(.r-settings) #trialBanner{display:none!important}
+html.nav-on.r-menu #setPanel,html.nav-on.r-menu #lessons,html.nav-on.r-menu #boardPanel{display:none!important}
+html.nav-on:not(.r-settings) #setPanel,html.nav-on:not(.r-settings) .foot{display:none!important}
+html.nav-on.r-settings #setPanel{display:block!important}
+html.nav-on.r-settings #lessons,html.nav-on.r-settings #boardPanel{display:none!important}
+html.nav-on.r-settings #viewRow{display:block!important;margin:10px 0 0!important}
+html.nav-on.r-settings #reset{display:inline-block!important;margin-top:10px}
+html.nav-on.r-settings .foot{display:block!important;margin:6px 0 0;font-size:12.5px}
+html.nav-on.r-see #lessons,html.nav-on.r-hear #lessons,html.nav-on.r-feel #lessons,html.nav-on.r-builder #lessons,html.nav-on.r-chords #boardPanel{display:none!important}
+html.nav-on:not(.r-see) #qpop{display:none!important}
+html.nav-on main{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+html.nav-on:not(.r-menu) main{padding-top:8px}
+html.nav-on #boardPanel,html.nav-on #lessons,html.nav-on #setPanel{margin-top:0}
+#setPanel details.about summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:44px;display:flex;align-items:center}
+#setPanel .setdone{display:block;width:100%;margin-top:10px}
+html.nav-on.r-see #boardHint,html.nav-on.r-hear #boardHint,html.nav-on.r-feel #boardHint,html.nav-on.r-see #boardTitle,html.nav-on.r-hear #boardTitle,html.nav-on.r-feel #boardTitle{display:none!important}
+html.nav-on.r-hear:not(.ex-on) #feedback,html.nav-on.r-feel:not(.ex-on) #feedback{display:none!important}
+html.nav-on.r-feel:not(.ex-on) #micPanel>*:not(.checkbox){display:none!important}
+html.nav-on.r-settings #setPanel .checks{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+html.nav-on.r-settings #setPanel .checks .checkbox,html.nav-on.r-settings #leftyRow{font-size:14px;line-height:1.2;min-height:44px;margin:0}
+html.nav-on.r-settings #setPanel .setfoot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+html.nav-on.r-settings #setPanel .setfoot #reset{margin:0!important}
+html.nav-on.r-settings #setPanel .setfoot details.about{flex:1 1 140px}
+html.nav-on.r-settings #viewRow{margin:2px 0 0!important}
+html.nav-on.r-settings #setPanel{padding-top:10px;padding-bottom:10px}
+html.nav-on.r-settings #setPanel .controls{gap:8px}
+#navbar #lesStages{margin-left:auto}
+html.nav-on.r-lesson #navTitle,html.nav-on.r-lesson .leshead{display:none!important}
+html.nav-on:not(.r-lesson) #navbar #lesStages{display:none}
+html.nav-on main{padding-bottom:env(safe-area-inset-bottom,0px)!important}
+html.nav-on .navbar{margin-bottom:6px}
+html.nav-on.r-lesson #lessons{margin:0 0 6px!important;padding:8px 10px!important}
+html.nav-on.r-lesson #boardPanel{margin:0!important;padding:6px 8px 0!important}
+html.tiny.nav-on.r-lesson #lessons #lesCopy{font-size:14px}
+html.nav-on.r-settings #trialBanner{display:none!important}
+html.nav-on.r-settings #viewRow #leftyRow{display:flex}
+#qhead .qtop #hearSwitch{flex:1 1 0;min-width:0;white-space:normal;font-size:13px;line-height:1.2;text-align:right}
 /* access model */
 html.trial-wait body{visibility:hidden}
 .trial-banner{display:block;box-sizing:border-box;width:100%;padding:8px 16px;background:#050505;color:#e8e4dc;font-size:13px;font-weight:600;letter-spacing:.02em;text-align:center;border-bottom:1px solid #2a2420}
@@ -346,6 +400,14 @@ html.tier-basic .fa-lock{opacity:.5}
 <div id="trialBanner" class="trial-banner" role="status"></div>
 <main>
 <div class="eyebrow">iNFiN8 • MISSION 009</div><h1>🎸 Fretboard Trainer <span style="color:var(--gold)">V1.2</span></h1><p class="sub">Hear it. Name it. Unlock it. Feel it.</p>
+<nav id="navbar" class="navbar" aria-label="Navigation"><button type="button" id="navBack" class="exitbtn">‹ Menu</button><span id="navTitle"></span></nav>
+<section id="hub" class="hub" aria-label="Menu">
+<div class="hubgrp">🎼 Scale Practice <span id="hubKey"></span></div>
+<button type="button" data-go="see" class="hubmain">👁 SEE<small id="hubSee">Name the note on the board</small></button>
+<button type="button" data-go="hear">👂 HEAR<small id="hubHear">Learn notes by ear, step by step</small></button>
+<button type="button" data-go="feel">🎸 FEEL <span class="fa-tag">🔒 FULL</span><small id="hubFeel">Play the note on your guitar</small></button>
+<div class="hubrow"><button type="button" data-go="chords">🎸 Chord Lessons<small id="hubChords">Step by step</small></button><button type="button" data-go="settings">⚙︎ Settings<small>Key, scale, left-handed</small></button></div>
+</section>
 <div class="uitabs" role="tablist" aria-label="Choose what to practice"><button type="button" id="uiScales" role="tab">🎼 Scale Practice<small>name, hear &amp; play notes</small></button><button type="button" id="uiChords" role="tab">🎸 Chord Lessons<small>learn chords, step by step</small></button></div>
 <section class="panel" id="setPanel"><div class="controls"><div class="control"><label for="root">Key / Root</label><select id="root"></select></div><div class="control"><label for="scale">Scale / Mode</label><select id="scale"></select></div><div class="control"><label for="display">Answer display</label><select id="display"><option value="both">Note + scale degree</option><option value="note">Note names only</option><option value="degree">Scale degrees only</option></select></div></div>
 <div class="chips" id="chips"></div><p class="spellnote" id="spellNote"></p>
@@ -363,7 +425,7 @@ html.tier-basic .fa-lock{opacity:.5}
 </div>
 </section>
 <section class="panel" id="boardPanel"><div id="qhead"><div id="exbar" class="exbar"><button type="button" id="qexit" class="exitbtn" aria-label="Exit this exercise">✕ Exit</button><span id="exLabel"></span></div><div class="tabs" role="tablist"><button data-mode="see" class="primary">👁 See<br><small>name the ?</small></button><button data-mode="hear">👂 Hear<br><small>ear-first</small></button><button data-mode="play">🎸 FEEL<br><small>on your guitar</small><br><span class="fa-tag">🔒 FULL</span></button></div><div class="qtop"><button type="button" id="keyChip" class="keychip" aria-label="Change key or scale"></button><div class="order" role="group" aria-label="Question order"><button id="next" class="primary">▶ In order</button><button id="random">🎲 Random</button></div></div><div class="qwrap"><span class="qround" id="qround"></span><span id="question" class="question">Tap ▶ Start below.</span></div></div><div class="row" id="boardTitle"><h2>Interactive Fretboard</h2><span class="stats" id="stats">0 unlocked</span></div>
-<div id="viewRow" style="margin:10px 0"><label class="checkbox" id="leftyRow"><input type="checkbox" id="lefty"> Left-handed fretboard</label><details id="advView"><summary>Advanced settings · more fretboard views</summary><p class="hint">Full Access. Change how the neck is drawn.</p><div class="directions"><button data-dir="S" class="primary">Std</button><button data-dir="R">R →</button><button data-dir="L">← L</button><button data-dir="U">↑ U</button><button data-dir="D">↓ D</button></div></details></div>
+<div id="viewRow" style="margin:10px 0"><label class="checkbox" id="leftyRow"><input type="checkbox" id="lefty"> Left-handed fretboard</label><details id="advView"><summary>Advanced settings · more fretboard views</summary><p class="hint">Subscribers: change how the neck is drawn.</p><div class="directions"><button data-dir="S" class="primary">Std</button><button data-dir="R">R →</button><button data-dir="L">← L</button><button data-dir="U">↑ U</button><button data-dir="D">↓ D</button></div></details></div>
 <div id="boxRow" style="display:none"><div class="boxrow"><strong>Boxes</strong><div class="boxbtns" role="group" aria-label="Pentatonic box shapes"><button data-box="all" class="fa-lock">All</button><button data-box="1">1</button><button data-box="2" class="fa-lock">2</button><button data-box="3" class="fa-lock">3</button><button data-box="4" class="fa-lock">4</button><button data-box="5" class="fa-lock">5</button><button data-box="off" class="primary">Off</button></div></div><p class="boxhint" id="boxHint"></p><div class="quizbar" id="quizBar"></div></div>
 <div class="fret-scroll" id="scroller"><div id="board" class="fretboard" role="group" aria-label="Interactive guitar fretboard"></div></div>
 <p class="hint" id="boardHint" style="margin:6px 0 0">Tap any fret to hear it. Swipe sideways for higher frets.</p><div id="chordPanel"><div id="chordName" aria-live="polite"></div><div id="chordNotes"></div><p class="hint" id="chordHelp">Tap frets to choose notes — one note per string. Tap a selected fret to deselect it, or another fret on the same string to move it.</p><div class="btnrow two"><button type="button" id="strum" class="primary">Strum chord</button><button type="button" id="chordClear">Clear</button></div></div><div id="lesDock"><p id="lesResult" aria-live="polite"></p><div class="btnrow" id="lesActions"></div><div class="btnrow two"><button type="button" id="lesBack">Back</button><button type="button" id="lesNext" class="primary">Next</button></div></div>
@@ -1018,6 +1080,64 @@ function setUI(m,init){const prev=uiMode;uiMode=m;const h=document.documentEleme
  syncCls();updateQUI()}
 $('uiChords').onclick=()=>setUI('chords');$('uiScales').onclick=()=>{setUI('scales');cardIntoView()};$('keyChip').onclick=()=>$('setPanel').scrollIntoView({behavior:'smooth',block:'start'});
 {let m0=null;try{m0=localStorage.getItem('infin8-fretboard-ui')}catch(e){}setUI(m0==='scales'||m0==='chords'?m0:'scales',true)}
+/* ---------- menu navigation: every choice is its own screen (hash routes, browser back works) ---------- */
+var route=null,lesStash=null,setBack='menu';
+const NAV_ROUTES=['menu','see','hear','feel','chords','lesson','builder','settings'];
+function parseRoute(){const h=(location.hash||'').replace(/^#\/?/,'').toLowerCase();return NAV_ROUTES.includes(h)?h:'menu'}
+function go(r){const h='#'+r;if(location.hash!==h)location.hash=h;else showRoute()}
+function goReplace(r){try{history.replaceState(null,'','#'+r)}catch(e){location.replace('#'+r)}}
+function stashLesson(){if(!lesId)return;lesStash={lesId,lesPhase,lesStep,lesPassed,sel:chordSel.slice()};closeLesson()}
+{const _o=openLesson;openLesson=function(id){_o(id);const s=lesStash;
+  if(s&&s.lesId===id){lesStash=null;lesPhase=s.lesPhase;lesStep=s.lesStep;lesPassed=s.lesPassed;
+   if(lesPhase==='try'){setChordMode(true);chordSel=s.sel.slice()}renderLesson();if(lesPhase==='try'){draw();updateChordStatus()}}
+  else if(s&&s.lesId!==id)lesStash=null;
+  if(route&&route!=='lesson')go('lesson')}}
+{const _c=closeLesson;closeLesson=function(){_c();if(route==='lesson')go('chords')}}
+{const _t=$('chordToggle').onclick;$('chordToggle').onclick=e=>{_t&&_t(e);if(chordMode&&route!=='builder')go('builder');else if(!chordMode&&route==='builder')go('chords')}}
+function navTitleText(r){if(r==='see'||r==='hear'||r==='feel')return boxQuizOn()?'👁 SEE · box quiz':mode==='see'?'👁 SEE':mode==='hear'?(hlOn()?'👂 HEAR · step by step':'👂 HEAR · advanced'):'🎸 FEEL';
+ return{chords:'🎸 Chord Lessons',lesson:'🎸 Chord Lessons',builder:'🎸 Chord builder',settings:'⚙︎ Settings'}[r]||''}
+function hubStatus(){if(SP)$('hubKey').textContent=SP.rootName+' '+$('scale').value;
+ const inSee=uiMode==='scales'&&mode==='see'&&exActive(),inHear=uiMode==='scales'&&mode==='hear'&&exActive(),inFeel=uiMode==='scales'&&mode==='play'&&exActive();
+ $('hubSee').textContent=inSee?(boxQuizOn()?'Box quiz in progress · tap to continue':'Question '+Math.max(1,RQ.n)+' of '+ROUND+' · tap to continue'):'Name the note on the board';
+ const lvl=(window.HL&&SP)?Math.min(hlNotes().length,HL.level+1):2;
+ $('hubHear').textContent=inHear?'In progress · tap to continue':(HEARMODE==='learn'?'Step by step · '+lvl+' notes so far':'Advanced: name any note by ear');
+ $('hubFeel').textContent=inFeel?'In progress · tap to continue':'Play the note on your guitar';
+ const done=lesDone.size,st=lesStash||(lesId?{lesId}:null);
+ $('hubChords').textContent=st?'Lesson '+st.lesId+' in progress':(done?done+' of 6 done':'Step by step')}
+function showRoute(){let r=parseRoute();const A=window.INFIN8_ACCESS;
+ if(r==='feel'&&A&&A.ready&&!isFull()){r='menu';goReplace('menu')}
+ if(r==='lesson'&&!lesId&&!lesStash){r='chords';goReplace('chords')}
+ const prev=route;route=r;
+ if(prev==='feel'&&r!=='feel'&&micOn)stopMic();
+ if(r!=='lesson'&&lesId)stashLesson();
+ if(r!=='builder'&&chordMode&&!lesId)setChordMode(false);
+ if(r==='see'||r==='hear'||r==='feel'){const m=r==='feel'?'play':r;if(uiMode!=='scales')setUI('scales');if(mode!==m)setMode(m)}
+ else if(r==='chords'||r==='lesson'||r==='builder'){if(uiMode!=='chords')setUI('chords');if(r==='lesson'&&!lesId&&lesStash)openLesson(lesStash.lesId);if(r==='builder'&&!chordMode)setChordMode(true)}
+ const c=document.documentElement.classList;NAV_ROUTES.forEach(x=>c.remove('r-'+x));c.add('nav-on','r-'+r);
+ $('navBack').textContent=(r==='lesson'||r==='builder')?'‹ Lessons':r==='settings'&&setBack!=='menu'?'‹ Back':'‹ Menu';
+ $('navTitle').textContent=navTitleText(r);
+ if(r==='menu')hubStatus();
+ if(r==='lesson'||r==='builder'||(r==='see'||r==='hear'||r==='feel')){draw();scrollToNut()}
+ updateQUI();syncCls();window.scrollTo(0,0)}
+addEventListener('hashchange',showRoute);
+$('navBack').onclick=()=>{ac();if(route==='lesson'||route==='builder')go('chords');else if(route==='settings'&&setBack!=='menu'){const b=setBack;setBack='menu';go(b)}else go('menu')};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ac();const g=b.dataset.go;if(g==='feel'&&needFull('FEEL listens to your real guitar.'))return;if(g==='settings')setBack='menu';go(g)});
+$('keyChip').onclick=()=>{setBack=route&&route!=='settings'?route:'menu';go('settings')};
+/* Settings is one screen: key, scale, display, sound, left-handed, advanced views (subscribers) */
+placeViewRow=function(){const v=$('viewRow'),sp=$('setPanel');if(v&&v.parentNode!==sp)sp.append(v)};
+placeViewRow();
+{const sp=$('setPanel'),rs=$('reset'),ft=document.querySelector('main>.foot'),row=document.createElement('div');row.className='setfoot';sp.append(row);if(rs)row.append(rs);if(ft){const d=document.createElement('details');d.className='about';d.innerHTML='<summary>About sound &amp; mic</summary>';d.append(ft);row.append(d)}}
+{const ls=$('lesStages');if(ls)$('navbar').append(ls)}
+{const hs=$('hearSwitch'),qt=document.querySelector('#qhead .qtop');if(hs&&qt)qt.append(hs);const lr=$('leftyRow'),ck=document.querySelector('#setPanel .checks');if(lr&&ck)ck.append(lr)}
+{const _sy=syncCls;syncCls=function(){_sy();if(route&&route!=='menu'){const t=navTitleText(route);if($('navTitle').textContent!==t)$('navTitle').textContent=t}}}
+/* advanced fretboard perspectives: paid subscribers only (reads the existing pass state, does not change it) */
+function isSubscriber(){const A=window.INFIN8_ACCESS;return !!(A&&A.ready&&A.tier==='sub')}
+function guardPerspective(){if(!isSubscriber()&&orientation!=='S'&&orientation!=='L'){orientation=baseOri();scaleOri=null;draw();scrollToNut()}}
+document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>setTimeout(guardPerspective,0)));
+document.addEventListener('infin8-access',()=>{guardPerspective();showRoute()});
+/* keep the step-by-step HEAR streak when you leave and come back */
+{const _hs=hlStart;hlStart=function(){const k=HL.streak;_hs.apply(this,arguments);HL.streak=k;updateQUI()}}
+document.documentElement.classList.add('nav-on','r-'+parseRoute());Promise.resolve().then(showRoute);
 /* ---------- access model: Basic vs Full Access ---------- */
 const BASIC_SCALES=['Major / Ionian','Natural Minor / Aeolian','Minor Pentatonic','Major Pentatonic'];
 let lastScale=$('scale').value;

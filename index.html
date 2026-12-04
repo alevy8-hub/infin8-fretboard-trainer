@@ -261,6 +261,61 @@ html.ui-scales.tiny #qhead .tabs button{min-height:40px}
 html.ui-scales.tiny #qhead .tabs button .fa-tag{display:none}
 .rounddone{margin-top:10px;padding:14px;border:1px solid var(--gold);border-radius:14px;text-align:center;font-weight:800;font-size:17px;line-height:1.4}
 .rounddone button{margin-top:8px}
+
+/* ---------- MISSION 009 UX refinement: one screen, one objective, one action ---------- */
+.exitbtn{min-height:44px;padding:6px 12px;font-size:14px;background:transparent;border:1px solid #4a5260;white-space:nowrap}
+.exbar{display:none;align-items:center;gap:10px;margin:0 0 6px}
+#exLabel{font-weight:800;color:var(--gold);font-size:14px}
+html.ui-scales.ex-on #exbar{display:flex}
+html.ui-scales.short #exbar{order:0}
+html.ui-scales.ex-on #qhead .tabs,html.ui-scales.ex-on .qtop,html.ui-scales.ex-on #setPanel,html.ui-scales.ex-on #boardTitle,html.ui-scales.ex-on #viewRow,html.ui-scales.ex-on #boardHint,html.ui-scales.ex-on #reset,html.ui-scales.ex-on .foot,html.ui-scales.ex-on #micPanel .checkbox,html.ui-scales.ex-on #hearSwitch{display:none!important}
+html.ui-scales:not(.ex-on) #replay,html.ui-scales:not(.ex-on) #rootnote,html.hl-learn #replay,html.hl-learn #rootnote{display:none!important}
+html.hl-learn .order{display:none!important}
+.linkbtn{display:none;background:transparent;border:0;color:var(--gold);text-decoration:underline;min-height:44px;padding:6px 0;font-size:14px;font-weight:700;text-align:left}
+html.ui-scales.mode-hear:not(.ex-on) #hearSwitch{display:block}
+.qdock{display:flex;gap:6px;align-items:stretch}
+.qdock .qnext{flex:1 1 auto;width:auto}
+.qdock .hlrow{display:none;gap:6px}
+html.hl-on .qdock .hlrow{display:flex}
+.qdock .hlrow:empty{display:none!important}
+.qdock .hlrow button{min-height:50px;padding:4px 8px;font-size:13px;line-height:1.15;max-width:104px}
+html.ui-scales #practice .choices.hl button{font-size:18px}
+/* Chord Lessons: list first, then one stage at a time */
+html.ui-chords{--rh:clamp(34px,calc(34px + (var(--H) - 553px) / 12),46px);--rl:22px}
+html.ui-chords .fretboard.h{grid-template-rows:repeat(6,var(--rh)) var(--rl)}
+html.ui-chords .fretboard.h .note{width:calc(var(--rh) - 5px);height:calc(var(--rh) - 5px)}
+html.ui-chords:not(.les-on):not(.cb-on) #boardPanel{display:none}
+html.ui-chords.les-on #lesNav,html.ui-chords.les-on #lesIntro,html.ui-chords.les-on #lessons>h2,html.ui-chords.les-on #chordToggleRow,html.ui-chords.les-on #viewRow,html.ui-chords.les-on #boardTitle,html.ui-chords.les-on #boardHint,html.ui-chords.les-on #chordPanel{display:none!important}
+html.ui-chords.les-on #lessons{padding:10px;margin:8px 0}
+html.ui-chords.les-on #lessons #lesBody{margin-top:0}
+html.ui-chords.les-on #lessons #lesTitle{font-size:17px;margin:6px 0 2px}
+html.ui-chords.les-on #lessons #lesCopy{font-size:15px;line-height:1.35;margin:0}
+html.ui-chords.les-on #boardPanel{padding:8px 10px 10px;margin:8px 0}
+.leshead{display:flex;align-items:center;gap:8px}
+.stages{display:flex;gap:4px;flex-wrap:wrap;font-size:12px;font-weight:800}
+.stages span{padding:5px 8px;border-radius:999px;border:1px solid #4a5260;color:var(--muted)}
+.stages span.on{background:var(--gold);color:#211707;border-color:var(--gold)}
+.stages span.done{color:var(--gold);border-color:var(--gold)}
+html.ui-chords.les-on #lesDock{position:sticky;bottom:0;z-index:20;background:var(--panel);padding:6px 0 calc(4px + env(safe-area-inset-bottom,0px));margin-top:6px;box-shadow:0 -8px 8px -4px var(--panel);display:flex;flex-wrap:wrap;gap:6px}
+html.ui-chords.les-on #lesDock #lesResult{flex-basis:100%;margin:0;min-height:1.35em;font-size:15px}
+html.ui-chords.les-on #lesDock #lesActions,html.ui-chords.les-on #lesDock .btnrow.two{display:contents}
+html.ui-chords.les-on #lesDock button{flex:1 1 0;min-height:48px;padding:6px 4px;font-size:15px;margin:0}
+html.ui-chords.les-on #lesBack{order:1}html.ui-chords.les-on #lesActions button{order:2}html.ui-chords.les-on #lesNext{order:3}
+#lesDock button[hidden]{display:none!important}
+#lesNext.quiet{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+/* perspectives: standard + left-handed for everyone; the rest is Full Access, tucked away */
+#viewRow #leftyRow{margin:0}
+#advView{margin-top:6px}#advView summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:44px;display:flex;align-items:center}
+html.tier-basic #advView{display:none!important}
+html.tiny.ex-on #boxHint{display:none}
+/* touch targets: every control at least 44px tall */
+html.ui-scales.tiny #qhead .tabs button,html.ui-scales.tiny .uitabs button{min-height:44px}
+html.ui-scales .keychip,html.ui-scales .order button{min-height:44px}
+.boxbtns button,.quizbar button,#practice .rounddone button{min-height:44px}
+html.ui-scales.short .mode-play #micPanel .checkbox{min-height:44px}
+html.ui-chords.les-on{--rh:44px}
+html.ui-scales.tiny h1{font-size:20px}html.ui-scales.tiny main{padding-top:6px}html.ui-scales.tiny .uitabs{margin-bottom:0}html.ui-scales.tiny #boardPanel{margin-top:6px}
+.qpop .qx{min-height:44px;min-width:44px}
 /* access model */
 html.trial-wait body{visibility:hidden}
 .trial-banner{display:block;box-sizing:border-box;width:100%;padding:8px 16px;background:#050505;color:#e8e4dc;font-size:13px;font-weight:600;letter-spacing:.02em;text-align:center;border-bottom:1px solid #2a2420}
@@ -300,14 +355,16 @@ html.tier-basic .fa-lock{opacity:.5}
 <h2>Chord Lessons</h2>
 <p class="hint" id="lesIntro">Five open shapes, one at a time. The last lesson is how they connect.</p>
 <div class="les-nav" id="lesNav" role="tablist" aria-label="Chord lessons"></div>
+<div class="row" style="margin:12px 0 0" id="chordToggleRow"><strong>Free play</strong><div class="directions"><button type="button" id="chordToggle" aria-pressed="false">🎸 Chord builder</button></div></div>
 <div id="lesBody" hidden>
+<div class="leshead"><button type="button" id="lesExit" class="exitbtn">✕ Exit</button><div id="lesStages" class="stages" aria-label="Lesson steps"></div></div>
 <h3 id="lesTitle"></h3>
 <p id="lesCopy"></p>
 </div>
 </section>
-<section class="panel" id="boardPanel"><div id="qhead"><div class="tabs" role="tablist"><button data-mode="see" class="primary">👁 See<br><small>name the ?</small></button><button data-mode="hear">👂 Hear<br><small>ear-first</small></button><button data-mode="play">🎸 FEEL<br><small>on your guitar</small><br><span class="fa-tag">🔒 FULL</span></button></div><div class="qtop"><button type="button" id="keyChip" class="keychip" aria-label="Change key or scale"></button><div class="order" role="group" aria-label="Question order"><button id="next" class="primary">▶ In order</button><button id="random">🎲 Random</button></div></div><div class="qwrap"><span class="qround" id="qround"></span><span id="question" class="question">Tap ▶ Start below.</span></div></div><div class="row" id="boardTitle"><h2>Interactive Fretboard</h2><span class="stats" id="stats">0 unlocked</span></div>
-<div class="row" id="viewRow" style="margin:10px 0"><strong>View</strong><div class="directions"><button data-dir="S" class="primary">Std</button><button data-dir="R">R →</button><button data-dir="L">← L</button><button data-dir="U">↑ U</button><button data-dir="D">↓ D</button></div></div>
-<div class="row" style="margin:10px 0" id="chordToggleRow"><strong>Chord</strong><div class="directions"><button type="button" id="chordToggle" aria-pressed="false">Chord</button></div></div><div id="boxRow" style="display:none"><div class="boxrow"><strong>Boxes</strong><div class="boxbtns" role="group" aria-label="Pentatonic box shapes"><button data-box="all" class="fa-lock">All</button><button data-box="1">1</button><button data-box="2" class="fa-lock">2</button><button data-box="3" class="fa-lock">3</button><button data-box="4" class="fa-lock">4</button><button data-box="5" class="fa-lock">5</button><button data-box="off" class="primary">Off</button></div></div><p class="boxhint" id="boxHint"></p><div class="quizbar" id="quizBar"></div></div>
+<section class="panel" id="boardPanel"><div id="qhead"><div id="exbar" class="exbar"><button type="button" id="qexit" class="exitbtn" aria-label="Exit this exercise">✕ Exit</button><span id="exLabel"></span></div><div class="tabs" role="tablist"><button data-mode="see" class="primary">👁 See<br><small>name the ?</small></button><button data-mode="hear">👂 Hear<br><small>ear-first</small></button><button data-mode="play">🎸 FEEL<br><small>on your guitar</small><br><span class="fa-tag">🔒 FULL</span></button></div><div class="qtop"><button type="button" id="keyChip" class="keychip" aria-label="Change key or scale"></button><div class="order" role="group" aria-label="Question order"><button id="next" class="primary">▶ In order</button><button id="random">🎲 Random</button></div></div><div class="qwrap"><span class="qround" id="qround"></span><span id="question" class="question">Tap ▶ Start below.</span></div></div><div class="row" id="boardTitle"><h2>Interactive Fretboard</h2><span class="stats" id="stats">0 unlocked</span></div>
+<div id="viewRow" style="margin:10px 0"><label class="checkbox" id="leftyRow"><input type="checkbox" id="lefty"> Left-handed fretboard</label><details id="advView"><summary>Advanced settings · more fretboard views</summary><p class="hint">Full Access. Change how the neck is drawn.</p><div class="directions"><button data-dir="S" class="primary">Std</button><button data-dir="R">R →</button><button data-dir="L">← L</button><button data-dir="U">↑ U</button><button data-dir="D">↓ D</button></div></details></div>
+<div id="boxRow" style="display:none"><div class="boxrow"><strong>Boxes</strong><div class="boxbtns" role="group" aria-label="Pentatonic box shapes"><button data-box="all" class="fa-lock">All</button><button data-box="1">1</button><button data-box="2" class="fa-lock">2</button><button data-box="3" class="fa-lock">3</button><button data-box="4" class="fa-lock">4</button><button data-box="5" class="fa-lock">5</button><button data-box="off" class="primary">Off</button></div></div><p class="boxhint" id="boxHint"></p><div class="quizbar" id="quizBar"></div></div>
 <div class="fret-scroll" id="scroller"><div id="board" class="fretboard" role="group" aria-label="Interactive guitar fretboard"></div></div>
 <p class="hint" id="boardHint" style="margin:6px 0 0">Tap any fret to hear it. Swipe sideways for higher frets.</p><div id="chordPanel"><div id="chordName" aria-live="polite"></div><div id="chordNotes"></div><p class="hint" id="chordHelp">Tap frets to choose notes — one note per string. Tap a selected fret to deselect it, or another fret on the same string to move it.</p><div class="btnrow two"><button type="button" id="strum" class="primary">Strum chord</button><button type="button" id="chordClear">Clear</button></div></div><div id="lesDock"><p id="lesResult" aria-live="polite"></p><div class="btnrow" id="lesActions"></div><div class="btnrow two"><button type="button" id="lesBack">Back</button><button type="button" id="lesNext" class="primary">Next</button></div></div>
 <div id="practice">
@@ -318,9 +375,9 @@ html.tier-basic .fa-lock{opacity:.5}
 <div class="meter" aria-hidden="true"><div class="zone"></div><div class="mid"></div><div class="needle" id="needle"></div></div>
 <div class="row"><span class="muted" style="font-size:13px">♭ flat</span><span class="heard" id="heard">Mic off</span><span class="muted" style="font-size:13px">sharp ♯</span></div></div>
 <div class="choices" id="choices"></div><div id="hintBox" class="hint" aria-live="polite"></div>
-<div id="feedback" class="status" aria-live="polite"></div>
+<div id="feedback" class="status" aria-live="polite"></div><button type="button" id="hearSwitch" class="linkbtn"></button>
 <div id="roundDone" class="rounddone" hidden></div></div>
-<div class="qdock" id="qdock"><button type="button" id="qnext" class="qnext primary">▶ Start</button></div>
+<div class="qdock" id="qdock"><div class="hlrow" id="hlRow"></div><button type="button" id="qnext" class="qnext primary">▶ Start</button></div>
 <div class="btnrow" id="qtools"><button id="replay">🔊 Replay note</button><button id="rootnote" style="display:none">🔁 Root → note</button><button id="reset">Reset unlocked labels</button></div></section>
 
 <p class="foot">Audio is a plucked-string synth (Karplus-Strong) made in your browser, not a sampled guitar. Speech uses your device's voices. On iPhone, flip the silent switch off and turn up volume. 🎸 FEEL uses your microphone only on this page, only after you tap Start listening; nothing is recorded or sent anywhere. Labels last for this session and reset when you change key or mode. Standard tuning E A D G B E; frets 0–24.</p>
@@ -479,7 +536,7 @@ function drawBoxOverlay(AB){const b=$('board');b.querySelectorAll('.boxsvg').for
 /* ---------- board ---------- */
 function key(s,f){return s+'-'+f}
 const INLAY={3:1,5:1,7:1,9:1,12:2,15:1,17:1,19:1,21:1,24:2};
-function draw(){const b=$('board');b.innerHTML='';const AB=activeBoxes();boxKeys=new Set();AB.forEach(bx=>bx.notes.forEach(x=>{if(x.on)boxKeys.add(key(x.s,x.f))}));const vert=orientation==='U'||orientation==='D';b.className='fretboard '+(vert?'v':'h')+(orientation==='S'?' dir-R dir-S':' dir-'+orientation);
+function draw(){const b=$('board');b.innerHTML='';const AB=window.uiMode==='chords'?[]:activeBoxes();boxKeys=new Set();AB.forEach(bx=>bx.notes.forEach(x=>{if(x.on)boxKeys.add(key(x.s,x.f))}));const vert=orientation==='U'||orientation==='D';b.className='fretboard '+(vert?'v':'h')+(orientation==='S'?' dir-R dir-S':' dir-'+orientation);
  const fwd=orientation==='S'||orientation==='R'||orientation==='U',fretPos=f=>fwd?f+2:NF+1-f; // grid line index (1-based) along the neck
  const put=(el,r,c)=>{el.style.gridRow=r;el.style.gridColumn=c;b.append(el)};
  const lab=s=>{const d=document.createElement('div');d.className='string-label';d.textContent=strings[s];
@@ -492,15 +549,17 @@ function draw(){const b=$('board');b.innerHTML='';const AB=activeBoxes();boxKeys
  else{for(let s=0;s<6;s++)put(lab(s),lead,s+2);put(Object.assign(document.createElement('div'),{className:'corner'}),lead,1);for(let f=0;f<=NF;f++){put(num(f),fretPos(f),1);for(let s=0;s<6;s++)put(makeFret(s,f),fretPos(f),s+2)}}
  document.querySelectorAll('[data-dir]').forEach(x=>x.classList.toggle('primary',x.dataset.dir===orientation));$('boardHint').textContent=lesShowingShape()?(vert?`Gold dots are the shape. X is muted, O is open. Scroll ${orientation==='U'?'down':'up'} for higher frets.`:'Gold dots are the shape. X is muted, O is open. Swipe sideways for higher frets.'):(chordMode?(vert?`Tap frets to build a chord (one note per string). Scroll ${orientation==='U'?'down':'up'} for higher frets.`:'Tap frets to build a chord (one note per string). Swipe sideways for higher frets.'):(vert?`Tap any fret to hear it. Scroll ${orientation==='U'?'down':'up'} for higher frets.`:'Tap any fret to hear it. Swipe sideways for higher frets.'));
  statsText();updateBoxUI(AB);drawBoxOverlay(AB)}
-function makeFret(s,f){const m=tuning[s]+f,k=key(s,f),n=info(m),isSel=selected&&selected.s===s&&selected.f===f,btn=document.createElement('button');
- btn.className='fret'+(f===0?' open':'')+(INLAY[f]?' inlay':'')+(isSel&&(mode!=='hear'||answered)?' selected':'');btn.dataset.s=s;btn.dataset.f=f;
+function makeFret(s,f){const m=tuning[s]+f,k=key(s,f),n=info(m),isSel=selected&&selected.s===s&&selected.f===f,btn=document.createElement('button'),chordView=window.uiMode==='chords';
+ btn.className='fret'+(f===0?' open':'')+(INLAY[f]?' inlay':'')+(isSel&&!chordView&&(mode!=='hear'||answered)?' selected':'');btn.dataset.s=s;btn.dataset.f=f;
  btn.setAttribute('aria-label',`${stringNames[s]} string, fret ${f}`);
  if(INLAY[f]){const pearls=orientation==='S'?(INLAY[f]===2?[2,4]:[3]):(INLAY[f]===2?[1,3]:[2]);if(pearls.includes(s)){const p=document.createElement('span');p.className='pearl';btn.append(p)}}
  const dot=document.createElement('span');dot.className='note';
  const now=performance.now(),fl=flash&&flash.until>now?flash:null;
  const showLab=(cls,force)=>{dot.className='note lab '+cls;const d=n?n.deg:null;dot.style.background=d?degColor(d):'#d9d7d1';const v=force||$('display').value;dot.innerHTML=v==='both'?`${nameOf(m)}<small>${d||''}</small>`:v==='note'?nameOf(m):(d||'—')};
  const qk=quizActive()&&SQ.keys.has(k),qOpen=qk&&!SQ.solved.has(k);
- if(isSel&&!answered&&mode!=='hear'){dot.className='note target';dot.textContent='?'}
+ if(chordView)dot.className='note empty';
+ else if(window.HL&&HL.lit&&hlOn()&&HL.lit.has(pc(m)))showLab('same');
+ else if(isSel&&!answered&&mode!=='hear'){dot.className='note target';dot.textContent='?'}
  else if(qk){if(qOpen){const nx=SQ.order[quizNextIdx()];dot.className='note qz'+(SQ.open&&SQ.open.k===k?' qopen':nx&&key(nx.s,nx.f)===k&&!SQ.open?' qnext':'');dot.textContent='?';btn.setAttribute('aria-label',`${stringNames[s]} string, fret ${f}: unknown note, tap to answer`)}else showLab('box'+(SQ.lastSolved===k?' qsolved':''),'both')}
  else if(fl&&pc(m)===fl.pc)showLab('same');
  else if(reveal!==null&&pc(m)===reveal)showLab('same');
@@ -511,7 +570,7 @@ function makeFret(s,f){const m=tuning[s]+f,k=key(s,f),n=info(m),isSel=selected&&
  if(boxKeys.size&&!boxKeys.has(k)&&!/target|same/.test(dot.className))dot.classList.add('dim');
  if(lesShowingShape()){const v=lesVoicing(),want=v.frets[s],fin=v.fingers[s];if(want===f){btn.classList.add('lesson-on');dot.className='note lab lesson-dot';dot.style.background='';dot.textContent=(f>0&&fin!=null)?String(fin):(f===0?'O':nameOf(m));btn.setAttribute('aria-label',`${stringNames[s]} string, fret ${f}${fin!=null?', finger '+fin:''}`)}}
  else if(chordMode&&chordSel[s]===f){btn.classList.add('chord-on');dot.className='note lab chordsel';dot.style.background='';dot.textContent=nameOf(m);btn.setAttribute('aria-label',`${stringNames[s]} string, fret ${f}, selected ${nameOf(m)}`)}
- btn.append(dot);btn.onclick=()=>{if(lesShowingShape()){ac();tapPlay(tuning[s]+f)}else if(chordMode)toggleChordFret(s,f);else if(qOpen)quizAsk(s,f);else tapPlay(m)};return btn}
+ btn.append(dot);btn.onclick=()=>{if(lesShowingShape()){ac();tapPlay(tuning[s]+f)}else if(chordMode)toggleChordFret(s,f);else if(qOpen&&!chordView)quizAsk(s,f);else tapPlay(m)};return btn}
 function scrollToFret(s,f,smooth=true){requestAnimationFrame(()=>{const el=document.querySelector(`#board .fret[data-s="${s}"][data-f="${f}"]`);if(!el)return;const sc=$('scroller');
  const left=el.offsetLeft-(sc.clientWidth-el.offsetWidth)/2;sc.style.scrollBehavior=smooth?'smooth':'auto';sc.scrollLeft=Math.max(0,left);
  const beh=smooth?'smooth':'auto';if(window.uiMode==='scales'&&(orientation==='S'||orientation==='R'||orientation==='L'))return;if(orientation==='S'||orientation==='R'||orientation==='L'){const bt=$('board').getBoundingClientRect().top;if(bt<0||bt>innerHeight*0.3)window.scrollBy({top:bt-10,behavior:beh})}else{const r=el.getBoundingClientRect();if(r.top<8||r.bottom>innerHeight-8)window.scrollBy({top:r.top-innerHeight*0.35,behavior:beh})}})}
@@ -652,6 +711,7 @@ function toggleChordFret(s,f){
  ac();
  if(chordSel[s]===f)chordSel[s]=null;
  else{chordSel[s]=f;if($('autoplay').checked)play(tuning[s]+f)}
+ lesInvalidate();
  const sl=$('scroller').scrollLeft;draw();$('scroller').scrollLeft=sl;
  updateChordStatus()}
 function strumChord(){
@@ -662,6 +722,7 @@ function strumChord(){
  sel.forEach((x,i)=>play(x.m,i*0.03,vol))}
 function clearChord(){
  chordSel=[null,null,null,null,null,null];
+ lesInvalidate();
  const sl=$('scroller').scrollLeft;draw();$('scroller').scrollLeft=sl;
  updateChordStatus()}
 $('chordToggle').onclick=()=>setChordMode(!chordMode);
@@ -690,7 +751,7 @@ function lesVoicing(){
  if(lesId===6)return LES6[lesStep]||null;
  const L=LESSONS.find(x=>x.id===lesId);
  return L||null}
-function lesShowingShape(){return lesId && (lesId===6 || lesPhase==='see')}
+function lesShowingShape(){return lesId && (lesId===6 || lesPhase==='see' || lesPhase==='hear')}
 function saveLes(){try{localStorage.setItem(LES_KEY,JSON.stringify({done:[...lesDone],id:lesId,phase:lesPhase,step:lesStep}))}catch(e){}}
 function loadLes(){try{const o=JSON.parse(localStorage.getItem(LES_KEY)||'null');if(!o)return;if(Array.isArray(o.done))lesDone=new Set(o.done.map(Number));}catch(e){}}
 function strumVoicing(frets){
@@ -762,12 +823,15 @@ function renderLesNav(){
 function renderLesActions(){
  const row=$('lesActions');row.innerHTML='';
  const add=(id,label,cls,fn)=>{const b=document.createElement('button');b.type='button';b.id=id;b.textContent=label;if(cls)b.className=cls;b.onclick=fn;row.append(b);return b};
- if(lesId===6 || lesPhase==='see') add('lesHear','Hear it','primary',()=>{const v=lesVoicing();if(v)strumVoicing(v.frets)});
- if(lesId!==6 && lesPhase==='see') add('lesTry','Your turn','',()=>{ac();lesPhase='try';lesPassed=false;setChordMode(true);clearChord();renderLesson()});
- if(lesId!==6 && lesPhase==='try'){
-  add('lesStrum','Strum your chord','',()=>strumChord());
-  add('lesCheck','Check','primary',()=>lesCheckAnswer());
- }}
+ const nx=$('lesNext');nx.hidden=false;nx.className='';
+ const hear=()=>{const v=lesVoicing();if(v)strumVoicing(v.frets)};
+ if(lesId===6){add('lesHear','🔊 Hear it','',hear);nx.textContent='Next ▶';nx.className=lesStep>=LES6.length-1?'':'primary';return}
+ if(lesPhase==='see'){add('lesHear','🔊 Hear it ▶','primary',()=>{hear();lesPhase='hear';renderLesson()});nx.hidden=true}
+ else if(lesPhase==='hear'){add('lesHear','🔊 Again','',hear);add('lesTry','Your turn ▶','primary',()=>{ac();lesPhase='try';lesPassed=false;setChordMode(true);clearChord();renderLesson()});nx.hidden=true}
+ else if(lesPhase==='try'){add('lesStrum','Strum yours','',()=>strumChord());
+  if(lesPassed){add('lesContinue','Continue ▶','primary',lesContinue);nx.hidden=true}
+  else{add('lesCheck','Check','primary',()=>lesCheckAnswer());nx.textContent='Skip ▶';nx.className='quiet'}}
+ }
 function renderLesson(){
  renderLesNav();
  const body=$('lesBody');
@@ -787,51 +851,62 @@ function renderLesson(){
  }else{
   const L=LESSONS.find(x=>x.id===lesId);
   $('lesTitle').textContent='Lesson '+L.id+' · '+L.title;
-  $('lesCopy').textContent=lesPhase==='try'?L.try:L.see;
+  $('lesCopy').textContent=lesPhase==='try'?L.try:lesPhase==='hear'?'Listen to '+L.title+'. Play it as often as you like, then try it yourself.':L.title+'. Gold dots = your fingers (1 index → 4 pinky). X = skip that string. O = play it open.';
   $('lesBack').disabled=false;
   $('lesNext').textContent='Next';
  }
- renderLesActions();
+ renderLesActions();renderLesStages();
  saveLes();
  const sl=$('scroller').scrollLeft;
- draw();
+ draw();lesIntoView();
  if(lesShowingShape())lesScrollToShape(lesVoicing());
  else $('scroller').scrollLeft=sl}
 function openLesson(id){
  lesId=id;lesPassed=false;
- if(id===6){lesPhase='connect';lesStep=0;if(chordMode)setChordMode(false);orientation='S';}
- else{lesPhase='see';if(chordMode)setChordMode(false);orientation='S';}
+ if(id===6){lesPhase='connect';lesStep=0;if(chordMode)setChordMode(false);orientation=baseOri();}
+ else{lesPhase='see';if(chordMode)setChordMode(false);orientation=baseOri();}
  renderLesson()}
 function closeLesson(){
  lesId=null;lesPhase='see';lesStep=0;lesPassed=false;
  if(chordMode)setChordMode(false);
- $('lesBody').hidden=true;const dock=$('lesDock');if(dock)dock.classList.remove('on');renderLesNav();saveLes();draw();scrollToNut()}
+ $('lesBody').hidden=true;const dock=$('lesDock');if(dock)dock.classList.remove('on');renderLesNav();renderLesStages();saveLes();draw();scrollToNut()}
 $('lesBack').onclick=()=>{
  ac();
  if(lesId===6){if(lesStep>0){lesStep--;lesPassed=false;renderLesson()}else closeLesson();return}
- if(lesPhase==='try'){lesPhase='see';lesPassed=false;if(chordMode)setChordMode(false);renderLesson();return}
+ if(lesPhase==='try'){lesPhase='hear';lesPassed=false;if(chordMode)setChordMode(false);renderLesson();return}
+ if(lesPhase==='hear'){lesPhase='see';renderLesson();return}
  if(lesId>1)openLesson(lesId-1);else closeLesson()};
 $('lesNext').onclick=()=>{
  ac();
  if(lesId===6){if(lesStep<LES6.length-1){lesStep++;renderLesson()}return}
- if(lesPhase==='see'){lesPhase='try';lesPassed=false;setChordMode(true);clearChord();renderLesson();return}
- if(lesId<5)openLesson(lesId+1);
- else if(lesAllFive()&&!needFull('The CAGED lesson is part of Full Access.'))openLesson(6)};
+ if(lesPhase==='see'){lesPhase='hear';renderLesson();return}
+ if(lesPhase==='hear'){lesPhase='try';lesPassed=false;setChordMode(true);clearChord();renderLesson();return}
+ lesContinue()};
+function lesContinue(){ac();if(lesId<5)openLesson(lesId+1);else if(lesAllFive()){if(!needFull('The CAGED lesson is part of Full Access.'))openLesson(6)}else closeLesson()}
+function lesInvalidate(){if(!lesId||lesId===6||lesPhase!=='try')return;const res=$('lesResult');const had=lesPassed||!!res.textContent;lesPassed=false;res.className='';res.textContent='';if(had){renderLesActions();renderLesStages()}}
+function renderLesStages(){const el=$('lesStages');if(!el)return;if(!lesId){el.innerHTML='';return}
+ if(lesId===6){el.innerHTML='<span class="on">Shape '+(lesStep+1)+' of '+LES6.length+'</span>';return}
+ const st=[['see','SEE'],['hear','HEAR'],['try','YOUR TURN']],cur=st.findIndex(x=>x[0]===lesPhase);
+ el.innerHTML=st.map((x,i)=>'<span class="'+(i===cur?'on':i<cur?'done':'')+'">'+(i<cur||(x[0]==='try'&&lesPassed)?'✓ ':'')+x[1]+'</span>').join('')}
+function lesIntoView(){if(window.uiMode!=='chords'||!lesId)return;const t=$('lessons').getBoundingClientRect().top-4;if(Math.abs(t)>6)window.scrollTo({top:window.scrollY+t,behavior:'smooth'})}
+$('lesExit').onclick=()=>{ac();closeLesson();window.scrollTo({top:0,behavior:'smooth'})};
 /* ---------- quiz UX: modes, focused card, rounds, one Next button ---------- */
 var ROUND=10,RQ={n:0,first:0,done:false};
-function idleText(){return mode==='play'?'Tap ▶ Start, then play the note on your guitar.':mode==='hear'?'Tap ▶ Start. Listen, then pick the note you heard.':'Tap ▶ Start. Then name the note on the glowing ?'}
+function idleText(){if(mode==='hear'&&window.HEARMODE==='learn')return 'Tap ▶ Start. Learn notes by ear, one at a time, starting from your home note.';return mode==='play'?'Tap ▶ Start, then play the note on your guitar.':mode==='hear'?'Tap ▶ Start. Listen, then pick the note you heard.':'Tap ▶ Start. Then name the note on the glowing ?'}
 function boxQuizOn(){return quizActive()&&mode==='see'}
 function roundClear(){if(!RQ)return;RQ.n=0;RQ.first=0;RQ.done=false;const r=$('roundDone');if(r){r.hidden=true;r.innerHTML=''}const pr=$('practice');if(pr)pr.classList.remove('rdone')}
 function roundNew(){if(RQ.done||RQ.n>=ROUND)roundClear();RQ.n++}
 function roundAnswered(firstTry){if(firstTry)RQ.first++;if(RQ.n>=ROUND){RQ.done=true;clearTimeout(autoTimer);const r=$('roundDone');
  r.innerHTML='<span>🎉 Round complete!<br>'+RQ.first+' of '+ROUND+' right on the first try.</span><button type="button" id="roundSettings">Change key or scale</button>';r.hidden=false;$('practice').classList.add('rdone');
- $('roundSettings').onclick=()=>$('setPanel').scrollIntoView({behavior:'smooth',block:'start'});speak('Round complete!')}}
+ $('roundSettings').onclick=()=>{endExercise();setTimeout(()=>$('setPanel').scrollIntoView({behavior:'smooth',block:'start'}),60)};speak('Round complete!')}}
 function sizeClass(){const pr=$('svhProbe');let h=pr&&pr.offsetHeight;if(!h){if(!sizeClass.h)sizeClass.h=innerHeight;h=sizeClass.h;document.documentElement.style.setProperty('--H',h+'px')}
  const c=document.documentElement.classList;c.toggle('short',h<800);c.toggle('tiny',h<=600)}
 sizeClass();addEventListener('orientationchange',()=>setTimeout(sizeClass,300));addEventListener('resize',sizeClass);
 function cardIntoView(){const el=$('boardPanel'),t=el.getBoundingClientRect().top+6;if(Math.abs(t)>6)window.scrollTo({top:window.scrollY+t,behavior:'smooth'})}
 function updateQUI(){const n=$('qnext');if(!n||uiMode!=='scales')return;let label,cls;if(SP)$('keyChip').textContent=SP.rootName+' '+$('scale').value+' ⚙︎';
- if(boxQuizOn()){const left=SQ.order.length-SQ.solved.size;$('qround').textContent=SQ.shape.title+' · '+SQ.solved.size+' of '+SQ.order.length;
+ if(hlOn()){const pool=HL.started?hlPool():[];$('qround').textContent=HL.started?('Step by step · '+pool.length+' notes'+(HL.step==='quiz'?' · '+HL.streak+'/4 in a row':'')):'';if(!HL.started)$('question').textContent=idleText();
+  if(!HL.started){label='▶ Start';cls=''}else if(HL.step==='quiz'&&!HL.answered){label='Skip ▶';cls='quiet'}else{label='Next ▶';cls='ready'}}
+ else if(boxQuizOn()){const left=SQ.order.length-SQ.solved.size;$('qround').textContent=SQ.shape.title+' · '+SQ.solved.size+' of '+SQ.order.length;
   if(!question)$('question').textContent=SQ.done?SQ.shape.title+' complete! 🎉':'Tap the glowing ? on the board and name the note.';
   label=SQ.done?'Next box ▶':(SQ.open?'Skip ▶':'▶ Next ?');cls=SQ.done?'ready':(SQ.open?'quiet':'');}
  else{$('qround').textContent=question||RQ.n?('Question '+Math.max(1,RQ.n)+' of '+ROUND+' · '+RQ.first+' ✓'):'';
@@ -839,23 +914,108 @@ function updateQUI(){const n=$('qnext');if(!n||uiMode!=='scales')return;let labe
   if(RQ.done){label='↻ Play again';cls='ready'}else if(!question){label='▶ Start';cls=''}else if(answered){label='Next ▶';cls='ready'}else{label='Skip ▶';cls='quiet'}}
  if(n.textContent!==label)n.textContent=label;n.className='qnext primary'+(cls?' '+cls:'');
  $('next').classList.toggle('primary',lastGen!=='random');$('random').classList.toggle('primary',lastGen==='random')}
-function qNext(){ac();if(boxQuizOn()){quizGuided()}else{if(RQ.done)roundClear();(lastGen==='random'?randomQ:nextQ)()}cardIntoView();updateQUI()}
+function qNext(){ac();if(hlOn()){hlNext();cardIntoView();updateQUI();syncCls();return}if(boxQuizOn()){quizGuided()}else{if(RQ.done)roundClear();(lastGen==='random'?randomQ:nextQ)()}cardIntoView();updateQUI()}
 {const _n=nextQ,_r=randomQ,_c=check,_s=success,_d=draw;
  nextQ=function(){if(!boxQuizOn()&&uiMode==='scales')roundNew();return _n.apply(this,arguments)};
  randomQ=function(){if(!boxQuizOn()&&uiMode==='scales')roundNew();return _r.apply(this,arguments)};
  check=function(p,btn){const was=answered,w=wrongCount;_c(p,btn);if(!was&&answered)roundAnswered(w===0);updateQUI()};
  success=function(){const w=question&&question.wrongHeard?question.wrongHeard.size:0;_s();roundAnswered(w===0);updateQUI()};
- draw=function(){_d();updateQUI()};}
+ draw=function(){_d();updateQUI();syncCls()};
+ const _sm=setMode;setMode=function(md){if(window.HL)hlStop();_sm(md);syncCls()};}
 $('qnext').onclick=qNext;
 {const n0=$('next').onclick,r0=$('random').onclick;$('next').onclick=e=>{n0&&n0(e);cardIntoView();updateQUI()};$('random').onclick=e=>{r0&&r0(e);cardIntoView();updateQUI()}}
+
+/* ---------- one objective at a time: Exit, step-by-step HEAR, isolated environments, perspectives ---------- */
+function exActive(){return window.uiMode==='scales'&&(!!question||(quizActive()&&mode==='see')||!!(window.HL&&HL.started))}
+function endExercise(){clearTimeout(autoTimer);if(micOn)stopMic();if(quizActive()&&mode==='see')pickBox('off');hlStop();setMode(mode);updateQUI();syncCls();cardIntoView()}
+$('qexit').onclick=()=>{ac();endExercise()};
+var HEARMODE='learn';try{if(localStorage.getItem('infin8-hear-mode')==='adv')HEARMODE='adv'}catch(e){}
+var HL={started:false,step:null,plan:[],level:1,streak:0,q:null,wrong:0,answered:false,lit:null,news:null,last:null,levelUp:false};
+try{const o=JSON.parse(localStorage.getItem('infin8-hear-learn')||'null');if(o&&o.level>=1)HL.level=Math.min(6,o.level|0)}catch(e){}
+function hlOn(){return window.uiMode==='scales'&&mode==='hear'&&HEARMODE==='learn'}
+function hlSave(){try{localStorage.setItem('infin8-hear-learn',JSON.stringify({level:HL.level}))}catch(e){}}
+const HL_ORDER=['1','5','3','4','2','6','7'];
+function hlNotes(){const out=[];HL_ORDER.forEach(k=>{const n=SP.notes.find(x=>degNum(x.deg)===k);if(n)out.push(n)});return out}
+function hlPool(){const a=hlNotes();return a.slice(0,Math.min(a.length,HL.level+1))}
+function hlMidi(n){return 48+rootPc()+((n.pc-rootPc()+12)%12)}
+function hlPlay(n,d){play(hlMidi(n),d||0)}
+function hlRowSet(btns){const r=$('hlRow');r.innerHTML='';btns.forEach(([id,t,fn])=>{const b=document.createElement('button');b.type='button';b.id=id;b.textContent=t;b.onclick=()=>{ac();fn()};r.append(b)})}
+function hlStop(){HL.started=false;HL.step=null;HL.plan=[];HL.q=null;HL.lit=null;HL.levelUp=false;const r=$('hlRow');if(r)r.innerHTML='';const c=$('choices');if(c){c.style.gridTemplateColumns='';c.classList.remove('hl')}}
+function hlStart(){ac();HL.started=true;HL.streak=0;const ns=hlNotes();if(HL.level>=ns.length)HL.level=ns.length-1;HL.plan=HL.level<=1?['ref','note','diff','quiz']:['ref','quiz'];HL.news=ns[1];hlGo()}
+function hlGo(){const step=HL.plan.length?HL.plan.shift():'quiz';HL.step=step;HL.answered=false;HL.wrong=0;HL.q=null;
+ const ns=hlNotes(),home=ns[0],box=$('choices');box.innerHTML='';box.className='choices';box.style.gridTemplateColumns='';$('hintBox').textContent='';
+ if(step==='ref'){HL.lit=new Set([home.pc]);
+  $('question').textContent='This is '+home.name+'. It is degree 1, your home note.';
+  $('feedback').textContent='Listen, then sing or hum it back. Tap Next when you are ready.';
+  hlRowSet([['hlAgain','🔊 Again',()=>hlPlay(home)]]);hlPlay(home);speak(sayNote(home.name)+'. Home.')}
+ else if(step==='note'){const n=HL.news;HL.lit=new Set([home.pc,n.pc]);
+  $('question').textContent='Meet '+n.name+'. It is degree '+n.deg+'.';
+  $('feedback').textContent=n.name+' sits higher than home '+home.name+'. Listen and hum it, then tap Next.';
+  hlRowSet([['hlAgain','🔊 Again',()=>hlPlay(n)]]);hlPlay(n);speak(sayNote(n.name)+', '+sayDeg(n.deg))}
+ else if(step==='diff'){const n=HL.news,st=(n.pc-home.pc+12)%12;HL.lit=new Set([home.pc,n.pc]);
+  $('question').textContent='Hear the difference: '+home.name+' (home), then '+n.name+'.';
+  $('feedback').textContent=n.name+' is '+st+' half step'+(st===1?'':'s')+' above '+home.name+'. Play them a few times until you can tell them apart.';
+  hlRowSet([['hlBoth','🔊 '+home.name+' → '+n.name,()=>{hlPlay(home);hlPlay(n,0.8)}]]);hlPlay(home);hlPlay(n,0.8)}
+ else{const pool=hlPool();let n=pool[Math.floor(Math.random()*pool.length)];if(HL.last&&pool.length>1&&n.pc===HL.last.pc&&Math.random()<0.6)n=pool.filter(x=>x.pc!==n.pc)[Math.floor(Math.random()*(pool.length-1))];
+  HL.q=n;HL.last=n;HL.lit=new Set([home.pc]);
+  $('question').textContent=pool.length===2?'Which note did you hear: '+pool[0].name+' or '+pool[1].name+'?':'Which note did you hear?';
+  box.classList.add('hl');box.style.gridTemplateColumns='repeat('+Math.min(pool.length,4)+',1fr)';
+  pool.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.name+' · '+x.deg;b.onclick=()=>hlAnswer(x,b);box.append(b)});
+  $('feedback').textContent='Listen. Compare it with home '+home.name+' as often as you like.';
+  hlRowSet([['hlAgain','🔊 Again',()=>hlPlay(HL.q)],['hlHome','🔊 Home '+home.name,()=>hlPlay(home)]]);hlPlay(n)}
+ draw();updateQUI();syncCls()}
+function hlAnswer(x,b){if(HL.answered||b.disabled||!HL.q)return;const home=hlNotes()[0],n=HL.q;attempts++;
+ if(x.pc===n.pc){HL.answered=true;correct++;b.classList.add('correct');buzz([30,40,30]);HL.lit=new Set([home.pc,n.pc]);
+  const pool=hlPool(),all=hlNotes(),need=4;let msg='✓ Yes! That was '+n.name+' ('+n.deg+').';
+  if(HL.wrong===0){HL.streak++;
+   if(HL.streak>=need&&pool.length<all.length){msg+=' 🎉 '+need+' in a row. Next: a new note.';HL.levelUp=true}
+   else if(HL.streak>=need)msg+=' 🎉 You know every note in this scale. Advanced HEAR is ready when you are.';
+   else msg+=' '+HL.streak+' of '+need+' in a row.'}
+  else msg+=' Listen once more, then tap Next.';
+  $('feedback').textContent=msg;speak(sayNote(n.name))}
+ else{HL.wrong++;HL.streak=0;b.classList.add('wrong');b.disabled=true;buzz(120);
+  $('feedback').textContent='Not quite. The note was '+(hlMidi(n)>hlMidi(x)?'higher':'lower')+' than '+x.name+'. Tap 🔊 Again and compare it with home '+home.name+'.'}
+ draw();updateQUI()}
+function hlNext(){if(!HL.started){hlStart();return}
+ if(HL.step==='quiz'&&HL.levelUp){HL.levelUp=false;HL.level++;hlSave();HL.streak=0;const ns=hlNotes();HL.news=ns[Math.min(ns.length-1,HL.level)];HL.plan=['note','diff','quiz'];hlGo();return}
+ hlGo()}
+$('hearSwitch').onclick=()=>{HEARMODE=HEARMODE==='learn'?'adv':'learn';try{localStorage.setItem('infin8-hear-mode',HEARMODE)}catch(e){}setMode('hear');updateQUI();syncCls()};
+function syncCls(){const c=document.documentElement.classList,ch=window.uiMode==='chords';
+ c.toggle('ex-on',exActive());c.toggle('hl-learn',hlOn());c.toggle('hl-on',hlOn()&&HL.started);c.toggle('mode-hear',mode==='hear');
+ c.toggle('les-on',ch&&!!lesId);c.toggle('cb-on',ch&&chordMode&&!lesId);
+ const lab=$('exLabel');if(lab)lab.textContent=boxQuizOn()?'👁 SEE · box quiz':mode==='see'?'👁 SEE':mode==='hear'?(hlOn()?'👂 HEAR · step by step':'👂 HEAR · advanced'):'🎸 FEEL';
+ const hs=$('hearSwitch');if(hs)hs.textContent=HEARMODE==='learn'?'Advanced HEAR: name any note by ear ▸':'◂ Back to step-by-step HEAR'}
+/* perspectives */
+var leftyOn=false;try{leftyOn=localStorage.getItem('infin8-fretboard-lefty')==='1'}catch(e){}
+function baseOri(){return leftyOn?'L':'S'}
+$('lefty').checked=leftyOn;if(leftyOn&&orientation==='S')orientation='L';
+$('lefty').onchange=()=>{leftyOn=$('lefty').checked;try{localStorage.setItem('infin8-fretboard-lefty',leftyOn?'1':'0')}catch(e){}orientation=baseOri();draw();scrollToNut()};
+document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>{$('lefty').checked=orientation==='L'}));
+/* separate environments: Scale Practice and Chord Lessons keep their own state */
+var chordSaved=null,scaleOri=null;
+function placeViewRow(){const v=$('viewRow');if(!v)return;if(window.uiMode==='chords'){if(v.parentNode!==$('lessons'))$('lessons').append(v)}else if(v.parentNode!==$('boardPanel'))$('boardPanel').append(v)}
 var uiMode='scales';
-function setUI(m,init){uiMode=m;const h=document.documentElement;h.classList.toggle('ui-chords',m==='chords');h.classList.toggle('ui-scales',m==='scales');
+function setUI(m,init){const prev=uiMode;uiMode=m;const h=document.documentElement;h.classList.toggle('ui-chords',m==='chords');h.classList.toggle('ui-scales',m==='scales');
  $('uiChords').classList.toggle('on',m==='chords');$('uiScales').classList.toggle('on',m==='scales');$('uiChords').setAttribute('aria-selected',m==='chords');$('uiScales').setAttribute('aria-selected',m==='scales');
  try{localStorage.setItem('infin8-fretboard-ui',m)}catch(e){}
- if(init)return;
- if(m==='scales'){if(lesId)closeLesson();if(chordMode)setChordMode(false);setMode(mode)}
- else{if(micOn)stopMic();if(boxSel!=='off')pickBox('off');clearTimeout(autoTimer);question=null;selected=null;answered=false;reveal=null;flash=null;$('choices').innerHTML='';roundClear();draw();scrollToNut()}
- updateQUI()}
+ placeViewRow();
+ if(init||m===prev){if(!init){draw()}syncCls();return}
+ if(m==='scales'){
+  chordSaved=(lesId||chordMode)?{lesId,lesPhase,lesStep,lesPassed,sel:chordSel.slice(),cm:chordMode}:null;
+  if(lesId){lesId=null;$('lesBody').hidden=true;const d=$('lesDock');if(d)d.classList.remove('on');renderLesNav()}
+  if(chordMode)setChordMode(false);
+  if(scaleOri)orientation=scaleOri;
+  draw();scrollToNut()}
+ else{
+  scaleOri=orientation;
+  if(micOn)stopMic();clearTimeout(autoTimer);hlStop();
+  if(boxSel!=='off'&&quizActive()){SQ.open=null;$('qpop').hidden=true}
+  question=null;selected=null;answered=false;reveal=null;flash=null;$('choices').innerHTML='';$('hintBox').textContent='';
+  $('question').textContent=idleText();$('feedback').textContent='';
+  const sv=chordSaved;chordSaved=null;
+  if(sv){chordSel=sv.sel;if(sv.lesId){lesId=sv.lesId;lesPhase=sv.lesPhase;lesStep=sv.lesStep;lesPassed=sv.lesPassed;if(lesPhase==='try')setChordMode(true);renderLesson()}else if(sv.cm)setChordMode(true)}
+  draw();scrollToNut()}
+ syncCls();updateQUI()}
 $('uiChords').onclick=()=>setUI('chords');$('uiScales').onclick=()=>{setUI('scales');cardIntoView()};$('keyChip').onclick=()=>$('setPanel').scrollIntoView({behavior:'smooth',block:'start'});
 {let m0=null;try{m0=localStorage.getItem('infin8-fretboard-ui')}catch(e){}setUI(m0==='scales'||m0==='chords'?m0:'scales',true)}
 /* ---------- access model: Basic vs Full Access ---------- */

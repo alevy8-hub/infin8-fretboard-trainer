@@ -1,5 +1,7 @@
 <!DOCTYPE html><html lang="en" class="ui-scales"><head>
 <style>html.trial-wait body{visibility:hidden}</style>
+<script>/* PREVIEW-ONLY test switch (not in release branch): ?previewtier=basic | trial */
+(function(){var t=new URLSearchParams(location.search).get('previewtier');if(!t)return;try{localStorage.removeItem('infin8-fretboard-pass');localStorage.removeItem('infin8-fretboard-legacy');localStorage.removeItem('infin8-fretboard-access');localStorage.setItem('infin8-fretboard-trial-start',String(t==='basic'?Date.now()-8*864e5:Date.now()));history.replaceState({},'',location.pathname)}catch(e){}})();</script>
 <script>
 /* iNFiN8 access model: Basic free forever, 7-day Full Access trial, Full Access for X subscribers (signed expiring pass). */
 (function(){
